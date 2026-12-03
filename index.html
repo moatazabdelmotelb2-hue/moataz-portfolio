@@ -1,0 +1,906 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElMoataz-Bellah — Art Director, Experiential Brand &amp; Event Designer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#B83B05',
+            'on-primary': '#FFFFFF',
+            'primary-hover': '#993003',
+            'primary-container': '#FDECE4',
+            'on-primary-container': '#6E2202',
+            'surface': '#F6F4EF',
+            'on-surface': '#121211',
+            'surface-container-low': '#FFFFFF',
+            'surface-container': '#EDEAE2',
+            'surface-container-high': '#E3DFD4',
+            'on-surface-variant': '#5A5853',
+            'outline': '#DDD8CE',
+            'outline-variant': '#C5BFB2',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '14px',
+            'lg': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-md': '64px',
+            'section-lg': '96px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'serif'],
+            'headline': ['"Instrument Serif"', 'serif'],
+            'title': ['"Instrument Serif"', 'serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-xl': ['68px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '400' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg': ['50px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '400' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. GALLERY CENTERED NAVIGATION BAR -->
+    <header class="sticky top-0 z-50 border-b border-outline bg-surface/90 backdrop-blur-md">
+      <div class="relative max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#selected-work" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md">Selected Work</span>
+          </a>
+          <a href="#career-journey" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md">Career Journey</span>
+          </a>
+          <a href="#about-content" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md">About &amp; Content</span>
+          </a>
+        </nav>
+
+        <div class="flex md:absolute md:left-1/2 md:-translate-x-1/2">
+          <a href="#top" class="font-display text-headline-lg text-on-surface tracking-tight flex items-baseline whitespace-nowrap">
+            <span data-design-text-token="headline-lg">ElMoataz-Bellah</span><span class="text-primary" data-design-text-token="headline-lg">.</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-end">
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Let&#39;s Talk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO SECTION (Centered Headline + Panoramic Split Below) -->
+      <section class="border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin pt-10 pb-12 lg:pt-14 lg:pb-16 flex flex-col gap-gutter-lg">
+
+          <!-- Centered Editorial Header -->
+          <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-gutter-sm">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">
+              ART DIRECTOR • EXPERIENTIAL DESIGN • VISUAL STORYTELLER
+            </p>
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-surface text-balance">
+              Turning Bold Concepts Into Unforgettable Real-World Experiences.
+            </h1>
+          </div>
+
+          <!-- Panoramic 12-Col Split: Portrait Left (3) + Narrative & Trust Bar Right (9) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch pt-2">
+            <div class="lg:col-span-3 flex items-center justify-center">
+              <div class="relative w-full aspect-[2/3] rounded-md border border-outline bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFXdo9mw_iDQ_g0dChJMNT0fvHcfnezaRLNHuFOvc5QhXPIqNvmoz3Yc6eNBN-it04ngBjS-jVmSMbxXmADHbFH4RoEZNo2duYU33CJ5G1P9XHE77EGQ1ptQN3ekU_ohf9VsnhV5kapvkd-IBbemiMd9oZ1abp3aYaRTCKRlFcuIYhXLKErCebj9t-ZxRIAtSFWDAanePH2VhG1ZMvj51TTiOKftUNPYpRM14ZpR6ImQm4fcu039KyyVuC" alt="ElMoataz-Bellah — Art Director studio portrait in dramatic directional lighting" class="h-full w-full object-cover object-top contrast-110">
+                <div class="absolute inset-0 bg-primary/15 mix-blend-color pointer-events-none"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-9 flex flex-col justify-between gap-gutter-lg rounded-md border border-outline bg-surface-container-low p-6 lg:p-8">
+              <div class="flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  <strong class="font-semibold text-on-surface">I’m El-Moataz Bellah</strong>, a multidisciplinary Art Director with 10+ years of experience transforming complex brand visions into visual identities, digital experiences, and large-scale event production. Combining strategic direction, AI-assisted craft, and storytelling that has reached 1M+ viewers, I bridge the gap between big ideas and flawless execution.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <a href="#selected-work" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary transition-colors hover:bg-primary-hover">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Selected Work ↓</span>
+                  </a>
+
+                  <a href="#about-content" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline bg-surface px-6 py-3 text-on-surface transition-colors hover:border-primary hover:text-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Watch My Show ↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Hero Bottom Trust Bar inside Right Panel -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-5 border-t border-outline items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-outline bg-surface-container-low p-4 flex flex-col gap-1 justify-between">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">10+ Years</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Agency &amp; Production Mastery</p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md border border-outline bg-surface-container-low p-4 flex flex-col gap-1 justify-between">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">100+ Brands</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Regional &amp; Global Campaigns</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Selected Work Slider -->
+          <div class="pt-4 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">SELECTED WORK PREVIEW</span>
+                <span id="hero-slide-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">01 / 04</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <div class="hidden sm:flex items-center gap-1.5 mr-2" role="tablist" aria-label="Slide indicators">
+                  <button type="button" data-slide-to="0" aria-label="Slide 1" aria-selected="true" class="hero-dot h-2 w-6 rounded-full bg-primary transition-colors"></button>
+                  <button type="button" data-slide-to="1" aria-label="Slide 2" aria-selected="false" class="hero-dot h-2 w-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-colors"></button>
+                  <button type="button" data-slide-to="2" aria-label="Slide 3" aria-selected="false" class="hero-dot h-2 w-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-colors"></button>
+                  <button type="button" data-slide-to="3" aria-label="Slide 4" aria-selected="false" class="hero-dot h-2 w-2 rounded-full bg-outline-variant hover:bg-primary/60 transition-colors"></button>
+                </div>
+                <button id="hero-slider-prev" type="button" aria-label="Previous project slide" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-container-low text-on-surface transition-colors hover:border-primary hover:text-primary">
+                  <span class="material-symbols-outlined text-body-md">arrow_back</span>
+                </button>
+                <button id="hero-slider-next" type="button" aria-label="Next project slide" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-container-low text-on-surface transition-colors hover:border-primary hover:text-primary">
+                  <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-hidden rounded-md border border-outline bg-surface-container-low">
+              <div id="hero-slider-track" class="flex transition-transform duration-300 ease-out">
+                <!-- Slide 1 -->
+                <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <div class="lg:col-span-8 p-gutter-sm bg-surface-container grid grid-cols-2 gap-gutter-sm">
+                    <div class="col-span-2 aspect-[16/7] overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkYqq04hC1of6DRAxAt3MNUXdekFr8ElGdPjPt79kg2fO3a-9PFAyBg_VSkh97_-XnA8Xmw8_keRgWhWEU8Q3As1_OP5sTVIebXHh9xPiNfAHqAIiTX2mReMhDTZYD4Soii0g8nLmlhB6bALI1HwsmLRgXQE-yYlGB6MeV5XRnqwsQVJ1jmN4hII__ZDAbSSQcD1g5xs6bRoi13VTJQ8IUx-KHcgRTWZ-zIE1lrhP9f3XuOx0MXmFVFnGBjaj_" alt="Regional Tech and Innovation Summit keynote stage backdrop" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4GdhSV3bUuH9ghoMOmtEAHdQhQKRHpnq9-lnmECgN6j4N1VShYi_CPBhhqGNBjME9-MNwOjF7w3tJXrchJDMGiH8o24a2vFle9hcr926-FM65gfFBOke2n7tzDFBe0XQ9LZNGzuSjuebcRE_7-RhxRjvAd1HM9LwZV02kII_DDdX_Ao_ztZIDyzaOcAbtf1YJWgqfhp2RMUbeULgxFvSGTyyO5PuaEKTYI7_vyxtndc6k4U4Wolj_y6hxh28P0Wx0ahlIM_buCQk" alt="Summit spatial wayfinding monoliths" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrArF8Qs0pX9nMzGVY7dRgyXxCfV_NpBtmLUI0qQcJxAVA1JxNY17zrAsKovkUTS6wlDwLr2rowTC3SugPB98eNMuLQDh8EZcZ481xEaIVb0ldiKtRFPfL_2bL5M6bDBl8wPPFbKxtaqkYFLp7zn9s4A4DZ8uaz5H9XLVEa-TkPPJERrWMRTi-AgL-BpUJX7637VZkc3THHry__DKlrgDt9jjF74pXigbXazw-G4Iu4GJ_P4ilP4kb43O4MlAILzt6hLhD0K" alt="Summit VIP lanyards and printed collateral" class="h-full w-full object-cover">
+                    </div>
+                  </div>
+                  <div class="lg:col-span-4 p-6 lg:p-8 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Events &amp; Conferences</span>
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Regional Tech &amp; Innovation Summit</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">End-to-end Key Visual (KV), 3D stage backdrop specs, spatial wayfinding, and on-ground print production.</p>
+                    </div>
+                    <div>
+                      <a href="#selected-work" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors">view full project</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <div class="lg:col-span-8 p-gutter-sm bg-surface-container grid grid-cols-2 gap-gutter-sm">
+                    <div class="col-span-2 aspect-[16/7] overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnpWYiHI-WbBpoXoKVOYxI9dPGW-XftadupJMNiwJC_0R5mzyv7p0fydCDj9BiQxPOal9MX25vH9dJwWfHQDf6UmvZJhUutYFSRCD1Qg1T8qqRZK65QSt27NI7g6VKjuPQ7sP8CCvLtLPtuBGxCqNYsdngQQokQbt0YkBSFefR2aExGS_stbie8otNMCcqe2wfRwTSuWb-EFfH9H_JfdxLHGAkpYTPojIcGpJVSp_PGI35aWG2lrGPeSTrIVY2" alt="International Energy and Logistics Expo architectural booth" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDH0nOIs4s98FU9mXxJXQDMBmrkBnf1jTUHChS_DN6vcKaz5Jg21f1mtWPyM_5kxzcI6KblBw6VqoPx3BBhRMvlN3ChPlM9jQLFHozz32cV1SSWk_Wwbt9shGev-3CqLBp-Ei0wDseEC1Iegye9vNMTsKgL6AbUsJrozIpf4OzNSHFmT6ziX7kx_F6owbHExdm6hZWd_N7QbgJITazvw6NaHg8UZ59fvty-1VbLMGyilXUdnAzx9e6M5YUjAUODdbjBAELxPZs" alt="Expo large-format environmental signage" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdiT3EwvnZSLEzNZvkDunJN4M58PL1YvQA6d08-ED-7seyLGgizGtRza0KV-lgihJR5AYw8RECeqWhOxRAq6y4cIZqEWMu8dnyT3GjKxNY9_sgYKaIhSJjD6Nu0o_kC0s7qMEzXH0f1z-9GaSxC1qGAV6mxif9bm2Qa8DMjBEZg6mek4ceVAI-L5OH52Oo1lkoj4oXq90YrB2IaIeBrIO27tQ7V8BSEGKr8NwHFx1L24GbJSYFgOdkoChz3kRrvj2RyQ" alt="Expo VIP executive lounge and hospitality collateral" class="h-full w-full object-cover">
+                    </div>
+                  </div>
+                  <div class="lg:col-span-4 p-6 lg:p-8 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Events &amp; Conferences</span>
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">International Energy &amp; Logistics Expo</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Exhibition booth branding, large-format environmental graphics, and VIP event collateral.</p>
+                    </div>
+                    <div>
+                      <a href="#selected-work" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors">View Case Study →</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <div class="lg:col-span-8 p-gutter-sm bg-surface-container grid grid-cols-2 gap-gutter-sm">
+                    <div class="col-span-2 aspect-[16/7] overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrByw9yqv2GmE_EiV9op_5w_Cx1lusAGtLP_r0cxLn79f_nqs0eSza24MFwqSyC2Pgb7kORjFT98E6SzMqtHhIwgBh5ZHgHjjOGekAMvODYdSn59yDvxMHYOtKckMMmFP0d4LUnSQBkCTnpE6UBB5VjQojZTgt28t01gWuGxjsBTZG5M5WLQh6L5SVPhFgxssR_NL1ffTFms9VEi8LsBRLn2k9hD-HVG6tjaZUB5zaqqOzfVa9u02dT5MtNMa49-y3F5FTP7" alt="Corporate Rebrand visual identity book and stationery" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcP5ozutAA8CVzvpMdbdlNu92uOnZZnroYu8VMfQm1Qkg6to0qeEMLe7xaUA8HutJWFpW8kxOZCkSRbUSgaGfTvx2Zr-vDE0SvKAbMqwgufIpZ1YHkKK20IlIAlH1U90mSWqvNKRBpSy-xZYA1fZ5kFq0XPETCbkw7hko-T_c6NS8pfPpQ6SFKcXDlgeuXFbEAalQhvnUMcNGRsYpJ1GK8MR0t-DJhGImp2nE2SDtERFCMdULVndEWNAjOWe_BMrm6ff8NpvqIXA" alt="Corporate Rebrand outdoor billboard launch campaign" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRnLcRJwHySglt-R1XrBJszDTkksm-TJHpDF45Tt6FFybHUNUZ_y7NxSCCZ3A1a1HzEtgAiSlcvCnaEKFHo7ou6-cshiq7YzAf6Ebt7m3NH0eF05kOnWAzPYF8fbuvgoyGaFeDKzZDVqMi5-RSPRVUiPpZCPQqyDsUPltP1gEqWSg5qQKPBDWfpoYSiurNj_XCpEjEv3_xjFp-g2mq8JcpBiuJPPRxas5AH0CValFCFLx8P79RqpFDWrlau3--icYO9GruLdHLTQ" alt="Corporate Rebrand packaging and stationery kit" class="h-full w-full object-cover">
+                    </div>
+                  </div>
+                  <div class="lg:col-span-4 p-6 lg:p-8 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Brand Identity</span>
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Corporate Rebrand &amp; 360° Launch Campaign</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Full visual identity system, brand guidelines, and multi-channel launch assets.</p>
+                    </div>
+                    <div>
+                      <a href="#selected-work" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors">View Case Study →</a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                  <div class="lg:col-span-8 p-gutter-sm bg-surface-container grid grid-cols-2 gap-gutter-sm">
+                    <div class="col-span-2 aspect-[16/7] overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbuabFhtKCWqzRrGDUK-Km9dByw4-133gH92Ms2yGVALk2Oxi9hpQHgpkbIrBohIfegwA2nDrYMp_e5r5NPbckihAropdlCVW88Hp8n_Di7gL7tRnV3KEjptxULayIxDxXdRnN2ElqO0TDzbn-O9WqCLF1fOpgruXcWRU_ddKoUPh_UBgf6ih-_9WfCWMx-K7wY4pC6qnJQU6K8JMn2GdlbnKR4D-XR0E9hX9srQmqq9I3YLml9IlpJ08SeM_SvqU" alt="Enterprise Digital Ecosystem UI system and motion graphics" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEC02pvNlZZ56di-lXz_wwPU-wohVYsjHRbkkcnXeZlXruI8DGAEQD_JE_Yqk-YCpW8YA6gOIYEfZG9Lq4uG1K_wKcJYU4NDwSfGbfXLLwkiR_-bIH2WFyPXkSmnhJfDqz3fMYh43hCbx3CYK0ELY9D_MkXepoTnoRur16vmdl7oLsSyg52UoizWrH24oyQGk5vZL3sHLQN5XRbS-4P8V5Tu4016Lq6H3pss2ipQIFSVoCDvOWpcN2aEVrabUTl0ZYsdd2" alt="Enterprise UI design system components" class="h-full w-full object-cover">
+                    </div>
+                    <div class="aspect-video overflow-hidden rounded-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6yugWM5fmZXB9c_Ym0QyjF5-4m_WUONKSwtFJqFKLytkdOXPK1eZXzX50PL-K4DHm6beSHeiVb9tpmH2lkaVPPjGyZxq5-dGEwPUR5SlSceGGpx1nNNwWKYe3o6Mo3T4Tj42At1jg2xLMExfaBiosbppXlmIKrNES3lllspuLwm5CE4M3De6H_7SiqWrgOqVhFggxlteuHID8U-kA52gT5wawTSVd5naU0E4DpORwrsqWcV29EaPL3aZhm1xkqpwEdJys40Nay09oAag" alt="Broadcast motion graphics title frame" class="h-full w-full object-cover">
+                    </div>
+                  </div>
+                  <div class="lg:col-span-4 p-6 lg:p-8 flex flex-col justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Digital &amp; Motion</span>
+                      <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Enterprise Digital Ecosystem &amp; Motion Direction</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">UI/UX design system architecture and broadcast-grade motion graphics.</p>
+                    </div>
+                    <div>
+                      <a href="#selected-work" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors">View Case Study →</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BRAND LOGOS SLIDER -->
+      <section id="clients" aria-label="Brand Logos" class="border-b border-outline py-10 lg:py-14 bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">TRUSTED BY BRANDS</p>
+              <span class="hidden sm:inline-block h-3.5 w-px bg-outline" aria-hidden="true"></span>
+              <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm text-on-surface-variant">Selected agencies, summits &amp; enterprise partners</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span id="clients-slide-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums mr-2">01 / 02</span>
+              <button id="clients-slider-prev" type="button" aria-label="Previous brand logos slide" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary">
+                <span class="material-symbols-outlined text-body-md">arrow_back</span>
+              </button>
+              <button id="clients-slider-next" type="button" aria-label="Next brand logos slide" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-outline bg-surface text-on-surface transition-colors hover:border-primary hover:text-primary">
+                <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-hidden">
+            <div id="clients-slider-track" class="flex transition-transform duration-300 ease-out">
+              <!-- Logos Slide 1 -->
+              <div class="w-full shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 180 32" fill="none" role="img" aria-label="Aramco Ventures">
+                    <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" stroke="currentColor" stroke-width="1.75"></polygon>
+                    <circle cx="16" cy="16" r="3.5" fill="currentColor"></circle>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" letter-spacing="1.4">ARAMCO</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 180 32" fill="none" role="img" aria-label="NEOM Culture">
+                    <circle cx="16" cy="16" r="10.5" stroke="currentColor" stroke-width="1.75"></circle>
+                    <path d="M6 16h20M16 5.5a14 14 0 0 1 0 21M16 5.5a14 14 0 0 0 0 21" stroke="currentColor" stroke-width="1.4"></path>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" letter-spacing="2.2">NEOM</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 180 32" fill="none" role="img" aria-label="EMAAR">
+                    <path d="M5 26V11l11-6 11 6v15M11 26v-7h10v7" stroke="currentColor" stroke-width="1.75"></path>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" letter-spacing="2">EMAAR</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 190 32" fill="none" role="img" aria-label="Riyadh Tech Forum">
+                    <rect x="5" y="5" width="22" height="22" rx="3" stroke="currentColor" stroke-width="1.75"></rect>
+                    <path d="M11 21L21 11M13 11h8v8" stroke="currentColor" stroke-width="1.75"></path>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">RIYADH TECH</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Logos Slide 2 -->
+              <div class="w-full shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 180 32" fill="none" role="img" aria-label="Orascom">
+                    <path d="M5 25h22M8 25V12l8-6 8 6v13" stroke="currentColor" stroke-width="1.75"></path>
+                    <path d="M13 16h6" stroke="currentColor" stroke-width="1.75"></path>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="1.6">ORASCOM</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 180 32" fill="none" role="img" aria-label="Etisalat MENA">
+                    <path d="M7 21a9 9 0 0 1 18 0M11 21a5 5 0 0 1 10 0" stroke="currentColor" stroke-width="1.75"></path>
+                    <circle cx="16" cy="23" r="2" fill="currentColor"></circle>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="1.5">ETISALAT</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 190 32" fill="none" role="img" aria-label="Qatar Energy Expo">
+                    <path d="M16 4l9 11-9 13-9-13z" stroke="currentColor" stroke-width="1.75"></path>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">QATAR EXPO</text>
+                  </svg>
+                </div>
+
+                <div class="rounded-md border border-outline bg-surface px-6 py-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-colors">
+                  <svg class="h-8 w-auto" viewBox="0 0 190 32" fill="none" role="img" aria-label="Cairo Film Collective">
+                    <rect x="5" y="7" width="22" height="18" rx="3" stroke="currentColor" stroke-width="1.75"></rect>
+                    <polygon points="14,12 20,16 14,20" fill="currentColor"></polygon>
+                    <text x="38" y="21" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="1.2">CAIRO FILM</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="border-b border-outline py-16 lg:py-section-md bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-2">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">ABOUT</p>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">
+              About Me
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md max-w-prose">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+              I’m Moataz, a multidisciplinary Art Director with 10+ years of experience helping brands transform complex visions into visual identities, campaigns, and immersive event experiences.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              With a background in end-to-end production, I ensure creative concepts translate seamlessly to the physical world—managing everything from major conference Key Visuals (KVs) and print specs to stage backdrops and spatial branding, always on time and within budget. I also specialize in building comprehensive brand identities, social media presence, and digital experiences across web and mobile app design.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              To drive efficiency, I integrate modern AI tools into my workflow to accelerate processes and explore creative variations. I treat AI as a powerful assistant, ensuring every final output remains entirely original, tailored, and thoughtful—far removed from generic, uninspired automation.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Outside of agency work, I am an independent content creator, writer, and video producer, having generated over 1 million views across YouTube, TikTok, and Instagram. Building a cultural show from scratch has sharpened my hands-on instincts in storytelling and audience engagement, which I bring to leading and inspiring creative teams.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+              By combining the strategic eye of an Art Director, the reliability of a production specialist, and the narrative instinct of a filmmaker, I help teams bridge the gap between big ideas and seamless, high-impact execution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SELECTED WORK SECTION (Featured Horizontal Lead + 3-Col Gallery Row) -->
+      <section id="selected-work" class="border-b border-outline py-16 lg:py-section-lg bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">FEATURED PROJECTS</p>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">
+                Selected Work
+              </h2>
+            </div>
+
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Filter projects by discipline" class="inline-flex flex-wrap items-center gap-2 rounded-full border border-outline bg-surface p-1.5">
+                <button role="tab" type="button" data-filter="all" aria-selected="true" class="filter-tab rounded-full bg-primary px-4 py-2 text-on-primary transition-colors">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">All Work</span>
+                </button>
+                <button role="tab" type="button" data-filter="events" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Events &amp; Conferences</span>
+                </button>
+                <button role="tab" type="button" data-filter="brand" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Brand Identity</span>
+                </button>
+                <button role="tab" type="button" data-filter="digital" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Story boards</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Top Horizontal Card + 3-Col Row Below -->
+          <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Project 1: Full-Width Featured Horizontal Card -->
+            <article data-category="events" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-12 group rounded-md border border-outline bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-colors hover:border-primary">
+              <div class="lg:col-span-7 aspect-video lg:aspect-auto overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkYqq04hC1of6DRAxAt3MNUXdekFr8ElGdPjPt79kg2fO3a-9PFAyBg_VSkh97_-XnA8Xmw8_keRgWhWEU8Q3As1_OP5sTVIebXHh9xPiNfAHqAIiTX2mReMhDTZYD4Soii0g8nLmlhB6bALI1HwsmLRgXQE-yYlGB6MeV5XRnqwsQVJ1jmN4hII__ZDAbSSQcD1g5xs6bRoi13VTJQ8IUx-KHcgRTWZ-zIE1lrhP9f3XuOx0MXmFVFnGBjaj_" alt="Regional Tech and Innovation Summit keynote stage backdrop" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+              </div>
+              <div class="lg:col-span-5 p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div class="flex flex-col gap-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Events &amp; Conferences</span>
+                  <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                    Regional Tech &amp; Innovation Summit
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    End-to-end Key Visual (KV), 3D stage backdrop specs, spatial wayfinding, and on-ground print production.
+                  </p>
+                </div>
+                <footer>
+                  <a href="#contact" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface group-hover:text-primary transition-colors">
+                    View Case Study →
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 2 (4 cols) -->
+            <article data-category="events" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-4 group rounded-md border border-outline bg-surface overflow-hidden flex flex-col transition-colors hover:border-primary">
+              <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnpWYiHI-WbBpoXoKVOYxI9dPGW-XftadupJMNiwJC_0R5mzyv7p0fydCDj9BiQxPOal9MX25vH9dJwWfHQDf6UmvZJhUutYFSRCD1Qg1T8qqRZK65QSt27NI7g6VKjuPQ7sP8CCvLtLPtuBGxCqNYsdngQQokQbt0YkBSFefR2aExGS_stbie8otNMCcqe2wfRwTSuWb-EFfH9H_JfdxLHGAkpYTPojIcGpJVSp_PGI35aWG2lrGPeSTrIVY2" alt="International Energy and Logistics Expo architectural booth" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-4 flex-1 justify-between">
+                <div class="flex flex-col gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Events &amp; Conferences</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                    International Energy &amp; Logistics Expo
+                  </h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Exhibition booth branding, large-format environmental graphics, and VIP event collateral.
+                  </p>
+                </div>
+                <footer class="pt-2">
+                  <a href="#contact" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface group-hover:text-primary transition-colors">
+                    View Case Study →
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 3 (4 cols) -->
+            <article data-category="brand" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-4 group rounded-md border border-outline bg-surface overflow-hidden flex flex-col transition-colors hover:border-primary">
+              <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByw9yqv2GmE_EiV9op_5w_Cx1lusAGtLP_r0cxLn79f_nqs0eSza24MFwqSyC2Pgb7kORjFT98E6SzMqtHhIwgBh5ZHgHjjOGekAMvODYdSn59yDvxMHYOtKckMMmFP0d4LUnSQBkCTnpE6UBB5VjQojZTgt28t01gWuGxjsBTZG5M5WLQh6L5SVPhFgxssR_NL1ffTFms9VEi8LsBRLn2k9hD-HVG6tjaZUB5zaqqOzfVa9u02dT5MtNMa49-y3F5FTP7" alt="Corporate Rebrand visual identity book and stationery" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-4 flex-1 justify-between">
+                <div class="flex flex-col gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Brand Identity</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                    Corporate Rebrand &amp; 360° Launch Campaign
+                  </h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    Full visual identity system, brand guidelines, and multi-channel launch assets.
+                  </p>
+                </div>
+                <footer class="pt-2">
+                  <a href="#contact" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface group-hover:text-primary transition-colors">
+                    View Case Study →
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 4 (4 cols) -->
+            <article data-category="digital" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card lg:col-span-4 group rounded-md border border-outline bg-surface overflow-hidden flex flex-col transition-colors hover:border-primary">
+              <div class="aspect-video w-full overflow-hidden bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbuabFhtKCWqzRrGDUK-Km9dByw4-133gH92Ms2yGVALk2Oxi9hpQHgpkbIrBohIfegwA2nDrYMp_e5r5NPbckihAropdlCVW88Hp8n_Di7gL7tRnV3KEjptxULayIxDxXdRnN2ElqO0TDzbn-O9WqCLF1fOpgruXcWRU_ddKoUPh_UBgf6ih-_9WfCWMx-K7wY4pC6qnJQU6K8JMn2GdlbnKR4D-XR0E9hX9srQmqq9I3YLml9IlpJ08SeM_SvqU" alt="Enterprise Digital Ecosystem UI system and motion graphics" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+              </div>
+              <div class="p-6 flex flex-col gap-4 flex-1 justify-between">
+                <div class="flex flex-col gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">Digital &amp; Motion</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                    Enterprise Digital Ecosystem &amp; Motion Direction
+                  </h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                    UI/UX design system architecture and broadcast-grade motion graphics.
+                  </p>
+                </div>
+                <footer class="pt-2">
+                  <a href="#contact" data-design-text-token="label-lg" class="inline-flex items-center gap-2 font-label text-label-lg text-on-surface group-hover:text-primary transition-colors">
+                    View Case Study →
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT & CONTENT CREATION SPOTLIGHT (Reversed Split: Showcase Left, Narrative Right) -->
+      <section id="about-content" class="border-b border-outline py-16 lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column (Creator Showcase Card) -->
+            <div class="lg:col-span-6">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-outline bg-surface-container-low overflow-hidden flex flex-col">
+                <div class="relative aspect-video w-full overflow-hidden bg-surface-container group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi63sJkpmXFtcEU0USwu8YDstFeLaXjZcCYU5ZdyWfXYBnBRZSwZLNqO9Z5Os1UfJ2hnuEPwxGydNIOLTyiLI2a95O6N0XTmzEOZA5TjyUxbyIxrZjfYDWkTLceXPTgBcb1fdd42T0MoO958oA4Gn3-3tcEZ_DtUyNyFXNAGPounl9URNYHl2CeSpoXrQiYj78qWhhe_w08rutQmD0dqAE-VGyM0DrTd7Ro3tvtnjAy4L94ZwQCmaoYi4yFL3uV79c_Q" alt="Al-Bernameg Al-Ham cultural and cinema storytelling video show" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-t from-on-surface/70 via-on-surface/20 to-transparent"></div>
+                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Play Al-Bernameg Al-Ham showreel" class="absolute inset-0 flex items-center justify-center">
+                    <span class="h-16 w-16 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                      <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                    </span>
+                  </a>
+                </div>
+
+                <div class="p-6 lg:p-8 flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">INDEPENDENT VIDEO SERIES</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1M+ TOTAL VIEWS</span>
+                  </div>
+
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                      Al-Bernameg Al-Ham
+                    </h3>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">
+                      Cultural &amp; Cinema Storytelling — Scripted, Directed &amp; Produced
+                    </p>
+                  </div>
+
+                  <div class="pt-3 border-t border-outline flex flex-wrap items-center justify-between gap-3">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+                      YouTube • TikTok • Instagram | 1M+ Total Views
+                    </span>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover transition-colors">
+                      Watch Episodes ↗
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right Column (Narrative) -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-2">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">THE DIRECTOR&#39;S EDGE</p>
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                  Where Strategic Art Direction Meets Flawless Execution.
+                </h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Unlike designers who stop at the screen, my foundation is built on end-to-end physical and digital production. From crafting a conference’s core Key Visual to supervising massive stage prints and spatial installations on the ground, I ensure every idea survives the leap from digital file to physical reality without costly production errors.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Beyond commercial agencies, I script, direct, and produce an independent cultural video series with over 1 million views across YouTube, TikTok, and Instagram—bringing sharp storytelling, lighting, and audience psychology into every campaign I lead.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CAREER JOURNEY & CAPABILITIES (Horizontal Timeline + 2x2 Capabilities Grid Below) -->
+      <section id="career-journey" class="border-b border-outline py-16 lg:py-section-lg bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">10 YEARS OF CRAFT</p>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">
+              Career Journey &amp; Capabilities
+            </h2>
+          </div>
+
+          <!-- Horizontal 4-Column Timeline Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg border-t border-outline pt-8">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">2022 – PRESENT</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Design Team Lead &amp; Art Director (Regional &amp; KSA Accounts)
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Leading visual identities, major event branding, UI/UX systems, and cross-functional creative execution for corporate and tech clients.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2019 – 2022</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Senior Brand &amp; Motion Designer
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Directed 360° campaigns, broadcast motion graphics, and commercial video editing across multi-industry brands.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2016 – 2019</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Senior Graphic Designer &amp; Print Production Specialist
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Mastered large-format printing, exhibition installations, packaging, and strict pre-press quality control.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2014 – 2016</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Graphic Designer
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                Built foundational expertise in typography, layout systems, and brand collateral.
+              </p>
+            </div>
+          </div>
+
+          <!-- 2x2 Capabilities Grid Below -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-4">
+            <article class="rounded-md border border-outline bg-surface p-6 flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-md shrink-0 mt-0.5" aria-hidden="true">palette</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Art Direction &amp; KV</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Campaign Concepts, Visual Systems, Creative Leadership
+                </p>
+              </div>
+            </article>
+
+            <article class="rounded-md border border-outline bg-surface p-6 flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-md shrink-0 mt-0.5" aria-hidden="true">podium</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Events &amp; Print Production</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Stage Design Specs, Booths, Large-Format Print, On-Ground Execution
+                </p>
+              </div>
+            </article>
+
+            <article class="rounded-md border border-outline bg-surface p-6 flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-md shrink-0 mt-0.5" aria-hidden="true">auto_awesome_mosaic</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Brand Identity</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Logo Systems, Brand Guidelines, Corporate Profiles
+                </p>
+              </div>
+            </article>
+
+            <article class="rounded-md border border-outline bg-surface p-6 flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary text-headline-md shrink-0 mt-0.5" aria-hidden="true">movie_edit</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Motion &amp; Digital Direction</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Video Storytelling, Premiere/After Effects, Figma Systems
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. CONTACT SECTION (Centered Form + 3-Col Direct Contact Bar) -->
+      <section id="contact" class="py-16 lg:py-section-lg bg-surface">
+        <div class="max-w-5xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="text-center flex flex-col items-center gap-gutter-md">
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-primary">LET&#39;S BUILD SOMETHING ICONIC</p>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              Ready to elevate your next campaign or flagship event?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+              Available for Art Director roles, agency leadership, and select creative collaborations across Egypt, Saudi Arabia, and the MENA region.
+            </p>
+          </div>
+
+          <form id="contact-form" class="rounded-md border border-outline bg-surface-container-low p-6 lg:p-10 flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name</span>
+                <input type="text" name="name" required placeholder="Your full name" class="w-full rounded-sm border border-outline bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+                <input type="email" name="email" required placeholder="you@company.com" class="w-full rounded-sm border border-outline bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company / Agency</span>
+                <input type="text" name="company" placeholder="Organization or brand name" class="w-full rounded-sm border border-outline bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+            </div>
+            <label class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Project or Role Inquiry</span>
+              <textarea name="message" rows="4" required placeholder="Tell me about the campaign, summit, or Art Director role..." class="w-full rounded-sm border border-outline bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </label>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-on-primary hover:bg-primary-hover transition-colors">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Send Message</span>
+              </button>
+              <span id="form-status" class="hidden font-body text-body-sm text-primary" role="status">Message received — ElMoataz-Bellah will reply within 24 hours.</span>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-md border border-outline bg-surface-container-low p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">EMAIL</p>
+                <a href="mailto:moataz@artdirection.studio" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary break-all">moataz@artdirection.studio</a>
+              </div>
+              <button type="button" data-copy="moataz@artdirection.studio" aria-label="Copy email" class="copy-btn shrink-0 text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined text-body-md">content_copy</span>
+              </button>
+            </div>
+            <div class="rounded-md border border-outline bg-surface-container-low p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">WHATSAPP / LOCATION</p>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Alexandria / Cairo, Egypt</p>
+              </div>
+              <button type="button" data-copy="+20 100 000 0000" aria-label="Copy WhatsApp" class="copy-btn shrink-0 text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined text-body-md">content_copy</span>
+              </button>
+            </div>
+            <div class="rounded-md border border-outline bg-surface-container-low p-5 flex flex-col gap-1 justify-center">
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">PROFILES &amp; CHANNELS</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">LinkedIn • Behance • YouTube</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="border-t border-outline bg-surface-container-low py-8">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          © 2026 ElMoataz-Bellah. Art Direction, Events &amp; Visual Storytelling.
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">LinkedIn</a>
+          <a href="https://behance.net" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">Behance</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">YouTube</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">Instagram</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Hero Selected Work Slider
+    const sliderTrack = document.getElementById('hero-slider-track');
+    const sliderPrev = document.getElementById('hero-slider-prev');
+    const sliderNext = document.getElementById('hero-slider-next');
+    const slideCounter = document.getElementById('hero-slide-counter');
+    const heroDots = document.querySelectorAll('.hero-dot');
+    const totalSlides = 4;
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      if (sliderTrack) {
+        sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+      if (slideCounter) {
+        slideCounter.textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+      }
+      heroDots.forEach((dot, i) => {
+        const active = i === currentSlide;
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        dot.classList.toggle('bg-primary', active);
+        dot.classList.toggle('w-6', active);
+        dot.classList.toggle('bg-outline-variant', !active);
+        dot.classList.toggle('w-2', !active);
+      });
+    }
+
+    if (sliderPrev) sliderPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+    if (sliderNext) sliderNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-slide-to'), 10);
+        if (!Number.isNaN(idx)) goToSlide(idx);
+      });
+    });
+
+    const clientsTrack = document.getElementById('clients-slider-track');
+    const clientsPrev = document.getElementById('clients-slider-prev');
+    const clientsNext = document.getElementById('clients-slider-next');
+    const clientsCounter = document.getElementById('clients-slide-counter');
+    let currentClientsSlide = 0;
+    const totalClientsSlides = 2;
+
+    function goToClientsSlide(index) {
+      currentClientsSlide = (index + totalClientsSlides) % totalClientsSlides;
+      if (clientsTrack) clientsTrack.style.transform = `translateX(-${currentClientsSlide * 100}%)`;
+      if (clientsCounter) clientsCounter.textContent = `0${currentClientsSlide + 1} / 0${totalClientsSlides}`;
+    }
+
+    if (clientsPrev) clientsPrev.addEventListener('click', () => goToClientsSlide(currentClientsSlide - 1));
+    if (clientsNext) clientsNext.addEventListener('click', () => goToClientsSlide(currentClientsSlide + 1));
+
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        filterTabs.forEach((t) => {
+          const isSelected = t === tab;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          t.classList.toggle('bg-primary', isSelected);
+          t.classList.toggle('text-on-primary', isSelected);
+          t.classList.toggle('text-on-surface-variant', !isSelected);
+        });
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          card.classList.toggle('hidden', !(filter === 'all' || category === filter));
+        });
+      });
+    });
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-copy');
+        if (navigator.clipboard && value) navigator.clipboard.writeText(value).catch(() => {});
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) { icon.textContent = 'check'; setTimeout(() => { icon.textContent = 'content_copy'; }, 1500); }
+      });
+    });
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm && formStatus) {
+      contactForm.addEventListener('submit', (e) => { e.preventDefault(); formStatus.classList.remove('hidden'); contactForm.reset(); });
+    }
+  </script>
+
+
+</body></html>
