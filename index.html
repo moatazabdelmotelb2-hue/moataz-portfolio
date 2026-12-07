@@ -202,6 +202,9 @@
                 <button role="tab" type="button" data-filter="storyboards" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
                   <span data-design-text-token="label-md" class="font-label text-label-md">Storyboards</span>
                 </button>
+                <button role="tab" type="button" data-filter="printings" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Printings &amp; Packaging</span>
+                </button>
                 <button role="tab" type="button" data-filter="brand" aria-selected="false" class="filter-tab rounded-full px-4 py-2 text-on-surface-variant hover:text-on-surface transition-colors">
                   <span data-design-text-token="label-md" class="font-label text-label-md">Brand Identities</span>
                 </button>
@@ -726,6 +729,7 @@
       events: 'Events & Conferences',
       social: 'Social Media',
       storyboards: 'Storyboards',
+      printings: 'Printings & Packaging',
       brand: 'Brand Identity'
     };
 
@@ -735,11 +739,42 @@
 
     const RICH_PROJECTS = [
       {
+        id: 'event-arab-youth-summit-2026',
+        category: 'events',
+        title: 'Arab Youth Media Creativity Summit (2026)',
+        description: 'Third consecutive edition (2024–2026) hosted at the National Museum of Egyptian Civilization—presented by the Egyptian Cabinet & the League of Arab States, funded by Assist Network, and under the auspices of AASTMT. Designed the complete Pharaonic-inspired conference identity (excluding logo) and all production structures.',
+        images: makeSeq('images/projects/events/Arab%20Youth%20Media%20Creativity%20Summit', 21)
+      },
+      {
         id: 'social-loay11',
         category: 'social',
         title: '11 — Loay Fawzy (Shoot Platform)',
         description: 'High-CTR YouTube thumbnail art direction for "11" by Loay Fawzy on Saudi Arabia’s Shoot platform—one of the MENA region’s most popular football shows blending historical storytelling with sharp modern match analysis.',
         images: makeSeq('images/projects/social-media/Loay%20Fawzy%2011%20youtube%20show%20thumbnails', 9)
+      },
+      {
+        id: 'social-tawuniya',
+        category: 'social',
+        title: 'Tawuniya — Health Awareness Campaigns',
+        description: 'Social media health awareness and positive lifestyle campaigns for Tawuniya, Saudi Arabia & the GCC’s leading insurance provider—turning complex medical topics into clear, engaging visual infographics.',
+        cover: 'images/projects/social-media/Tawuniya%20insurance/cover.jpg',
+        images: makeSeq('images/projects/social-media/Tawuniya%20insurance', 10)
+      },
+      {
+        id: 'social-daleelfm',
+        category: 'social',
+        title: 'DaleelFM — Family Medicine Guide',
+        description: 'Campaign art direction for Saudi Arabia’s premier clinical reference guide under the Ministry of Health & Council of Health Insurance—promoting annual guide editions and flagship medical events.',
+        cover: 'images/projects/social-media/DaleelFm/cover.jpg',
+        images: makeSeq('images/projects/social-media/DaleelFm', 10)
+      },
+      {
+        id: 'social-heathrow',
+        category: 'social',
+        title: 'Heathrow Freight — Logistics & Customs',
+        description: 'Bold visual storytelling and bilingual social media campaigns for a long-established Egyptian leader in international air, sea, and road freight forwarding and customs clearance.',
+        cover: 'images/projects/social-media/Heathrow%20Freight/cover.jpg',
+        images: makeSeq('images/projects/social-media/Heathrow%20Freight', 12)
       },
       {
         id: 'social-bfas',
@@ -756,8 +791,16 @@
         description: 'Bold, data-driven social media art direction for a football analysis agency working directly with players—translating performance stats, strengths, weaknesses, and opponent scouting into sharp visual stories.',
         cover: 'images/projects/social-media/PEAK%20Analysis/cover.jpg',
         images: makeSeq('images/projects/social-media/PEAK%20Analysis', 9)
+      },
+      {
+        id: 'print-mecca-juice',
+        category: 'printings',
+        title: 'Mecca Juice — In-Store Print & POS Signage',
+        description: 'Vibrant multi-format print campaign and point-of-sale posters (18×13 cm, 20×25 cm, and 30×50 cm) crafted to showcase signature smoothies and milkshakes across Mecca Juice branches.',
+        cover: 'images/projects/printings-packaging/mecca%20Juice/cover.jpg',
+        images: makeSeq('images/projects/printings-packaging/mecca%20Juice', 12)
       }
-      // Events & Storyboards projects will be added here
+      // Storyboards & additional projects will be added here
     ];
 
     // Brand Identities — Compact Square Card (Full-Bleed Image + Name Only, Single-Image Fullscreen Lightbox)
