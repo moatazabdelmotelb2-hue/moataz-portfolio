@@ -836,8 +836,15 @@
         description: 'Vibrant multi-format print campaign and point-of-sale posters (18×13 cm, 20×25 cm, and 30×50 cm) crafted to showcase signature smoothies and milkshakes across Mecca Juice branches.',
         cover: 'images/projects/printings-packaging/mecca%20Juice/cover.jpg',
         images: makeSeq('images/projects/printings-packaging/mecca%20Juice', 12)
+      },
+      {
+        id: 'storyboard-argentina78-ricardo',
+        category: 'storyboards',
+        title: 'Argentina ’78: The Death of Ricardo — Zawya (Shoot)',
+        description: 'Visual storyboard and motion direction sequence for a documentary scene on the 1978 Argentina World Cup under dictator Jorge Rafael Videla—produced for the "Zawya" (زاوية) program on Shoot channel.',
+        cover: 'images/projects/storyboards/Argentina%2078%20-%20Ricardo/13.jpg',
+        images: makeSeq('images/projects/storyboards/Argentina%2078%20-%20Ricardo', 14)
       }
-      // Storyboards & additional projects will be added here
     ];
 
     // Brand Identities — Compact Square Card (Full-Bleed Image + Name Only, Single-Image Fullscreen Lightbox)
@@ -999,7 +1006,8 @@
         if (project.images.length > 1) {
           const badge = document.createElement('span');
           badge.className = 'absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-on-surface/80 px-2.5 py-1 font-mono text-[11px] text-on-primary backdrop-blur-sm';
-          badge.textContent = `${project.images.length} Photos`;
+          const unit = project.category === 'storyboards' ? 'Frames' : 'Photos';
+          badge.textContent = `${project.images.length} ${unit}`;
           imgWrap.appendChild(badge);
         }
 
