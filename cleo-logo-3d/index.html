@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cleo Pumping Systems — 3D Floor Sculpture &amp; Structural Joints</title>
+  <title>Cleo Pumping Systems — 3D Painted Wood Logo Mockup</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -29,7 +29,7 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 14px 18px;
-      max-width: 350px;
+      max-width: 345px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .hud-top h1 {
@@ -125,7 +125,7 @@
       font-size: 11.5px;
       line-height: 1.55;
       color: #adc0de;
-      max-width: 285px;
+      max-width: 280px;
     }
     .specs-badge strong { color: #fff; }
     .dot {
@@ -141,28 +141,26 @@
   <div id="canvas-container"></div>
 
   <div class="hud-top">
-    <h1>Cleo — 3D Floor Sculpture &amp; Structural Joints</h1>
-    <p>Drag to orbit 360&deg; &bull; Scroll to zoom &bull; Right-drag to pan. Inspect the navy plinth, stainless cradles, rear tie-bar, L-gussets &amp; droplet standoff pins.</p>
+    <h1>Cleo — 3D Painted Wood Logo Mockup</h1>
+    <p>Drag to orbit 360&deg; &bull; Scroll to zoom &bull; Right-drag to pan. Exact original Cleo silhouette in 30 cm painted white wood on a seamless navy wooden plinth.</p>
   </div>
 
   <div class="specs-badge">
-    <div><span class="dot" style="background:#091b48;"></span><strong>Plinth:</strong> 4.9m &times; 1.12m &times; 38 cm navy base + blue LED</div>
-    <div><span class="dot" style="background:#f7f5f0;"></span><strong>3D Letters:</strong> 32 cm thick gloss-satin acrylic/FRP</div>
-    <div><span class="dot" style="background:#c4cfdf;"></span><strong>Steel Joints:</strong> Base cradles, L-gussets &amp; rear tie-bar</div>
-    <div><span class="dot" style="background:#f26f16;"></span><strong>Droplet Mount:</strong> Bottom standoff stem + rear steel pin</div>
+    <div><span class="dot" style="background:#f6f4ef;"></span><strong>3D Letters:</strong> 30 cm Painted White MDF / Wood</div>
+    <div><span class="dot" style="background:#f26f16;"></span><strong>Silhouette:</strong> Exact Original Typography &amp; Drop</div>
+    <div><span class="dot" style="background:#0a1b47;"></span><strong>Plinth:</strong> Seamless Wooden Base (Zero Metal)</div>
   </div>
 
   <div class="hud-controls">
     <button class="btn active" data-cam="hero">3/4 Hero</button>
-    <button class="btn" data-cam="front">Front Photo-Op</button>
-    <button class="btn" data-cam="rear">Rear Joints</button>
-    <button class="btn" data-cam="droplet">Droplet Joint</button>
+    <button class="btn" data-cam="front">Front</button>
+    <button class="btn" data-cam="side">Side</button>
+    <button class="btn" data-cam="back">Back</button>
     <button class="btn" data-cam="top">Top-Down</button>
     <div class="divider"></div>
-    <button class="btn" id="toggleXray">X-Ray / Show Joints</button>
     <div class="slider-wrap">
       <label for="ledRange">Base LED</label>
-      <input id="ledRange" type="range" min="0" max="2.0" step="0.05" value="0.75" />
+      <input id="ledRange" type="range" min="0" max="2.0" step="0.05" value="0.55" />
     </div>
     <button class="btn" id="toggleRotate">Auto-Rotate</button>
     <button class="btn" id="toggleWire">Wireframe</button>
@@ -175,6 +173,7 @@
 
   <script>
     (function () {
+      const CLEO_CONTOURS = {"whiteShapes":[{"outer":[[-0.6597,1.7725],[-0.4132,1.7760],[-0.3958,1.7517],[-0.4028,1.7308],[-0.4028,0.4044],[-0.3958,0.3767],[-0.4132,0.3524],[-0.6563,0.3524],[-0.6736,0.3697],[-0.6736,1.7586]],"holes":[]},{"outer":[[-1.4861,1.7100],[-1.2882,1.7135],[-1.2813,1.7065],[-1.2326,1.7065],[-1.0868,1.6649],[-0.9618,1.5954],[-0.8542,1.4947],[-0.8542,1.4808],[-1.0174,1.3246],[-1.0313,1.3246],[-1.1076,1.3940],[-1.1771,1.4357],[-1.2535,1.4635],[-1.2813,1.4635],[-1.3229,1.4774],[-1.4340,1.4774],[-1.4410,1.4704],[-1.5313,1.4565],[-1.6215,1.4149],[-1.6701,1.3801],[-1.7569,1.2864],[-1.8056,1.1961],[-1.8056,1.1753],[-1.8194,1.1475],[-1.8264,1.0642],[-1.8333,1.0572],[-1.8333,0.9878],[-1.8264,0.9808],[-1.8194,0.8975],[-1.8056,0.8697],[-1.8056,0.8489],[-1.7569,0.7586],[-1.7222,0.7169],[-1.6285,0.6371],[-1.5243,0.5885],[-1.4965,0.5885],[-1.4618,0.5746],[-1.3854,0.5746],[-1.3785,0.5676],[-1.3646,0.5746],[-1.3021,0.5746],[-1.2951,0.5815],[-1.2396,0.5885],[-1.1701,0.6163],[-1.0938,0.6649],[-1.0243,0.7274],[-0.8542,0.5711],[-0.8542,0.5503],[-0.9132,0.4913],[-0.9896,0.4357],[-1.0799,0.3871],[-1.2118,0.3454],[-1.3090,0.3385],[-1.3160,0.3315],[-1.5313,0.3385],[-1.6424,0.3663],[-1.7813,0.4288],[-1.8715,0.4913],[-1.9722,0.5919],[-2.0486,0.7100],[-2.0556,0.7447],[-2.0972,0.8419],[-2.0972,0.8767],[-2.1111,0.9114],[-2.1111,1.1336],[-2.0972,1.1753],[-2.0972,1.2100],[-2.0694,1.2656],[-2.0694,1.2864],[-2.0000,1.4183],[-1.9063,1.5260],[-1.7743,1.6232],[-1.6285,1.6857],[-1.5451,1.7065]],"holes":[]},{"outer":[[0.2708,1.3906],[0.4132,1.3940],[0.4201,1.3871],[0.4549,1.3871],[0.4618,1.3801],[0.5174,1.3732],[0.5382,1.3593],[0.5590,1.3593],[0.6285,1.3246],[0.6979,1.2760],[0.7569,1.2169],[0.8056,1.1475],[0.8542,1.0433],[0.8611,0.9878],[0.8681,0.9808],[0.8681,0.9253],[0.8750,0.9183],[0.8750,0.8072],[0.8507,0.7829],[0.1146,0.7829],[0.1076,0.7899],[0.0833,0.7794],[0.0833,0.7447],[0.1389,0.6544],[0.2257,0.5885],[0.2882,0.5676],[0.3160,0.5676],[0.3229,0.5607],[0.4549,0.5607],[0.4618,0.5676],[0.4965,0.5676],[0.5590,0.5885],[0.6493,0.6579],[0.6632,0.6579],[0.7708,0.5364],[0.7917,0.5225],[0.7986,0.5017],[0.7882,0.4843],[0.7118,0.4218],[0.6771,0.4010],[0.6632,0.4010],[0.6493,0.3871],[0.6146,0.3801],[0.5729,0.3593],[0.5451,0.3593],[0.5104,0.3454],[0.4688,0.3454],[0.4618,0.3385],[0.3021,0.3385],[0.2951,0.3454],[0.2535,0.3454],[0.2188,0.3593],[0.1910,0.3593],[0.1493,0.3801],[0.1285,0.3801],[0.0451,0.4218],[-0.0556,0.5017],[-0.0972,0.5503],[-0.1458,0.6267],[-0.1667,0.6822],[-0.1667,0.7031],[-0.1875,0.7378],[-0.1944,0.8419],[-0.2014,0.8489],[-0.1875,0.9947],[-0.1667,1.0364],[-0.1458,1.1128],[-0.1250,1.1336],[-0.0972,1.1892],[-0.0104,1.2760],[0.0590,1.3246],[0.1701,1.3732]],"holes":[[[0.3021,1.1857],[0.2118,1.1579],[0.1319,1.0919],[0.0903,1.0294],[0.0764,0.9808],[0.0764,0.9669],[0.0868,0.9565],[0.1007,0.9496],[0.5938,0.9496],[0.6181,0.9669],[0.5764,1.0711],[0.5104,1.1371],[0.4479,1.1718],[0.3924,1.1857]]]},{"outer":[[1.3681,1.3628],[1.3785,1.3663],[1.3889,1.3558],[1.3889,1.1128],[1.3333,1.0225],[1.2847,0.9183],[1.2847,0.8003],[1.3333,0.7031],[1.3854,0.6510],[1.4549,0.6093],[1.5451,0.5885],[1.6563,0.6093],[1.7326,0.6579],[1.7639,0.6892],[1.8056,0.7517],[1.8056,0.7725],[1.8194,0.7933],[1.8194,0.8211],[1.8264,0.8281],[1.8264,0.8906],[1.7847,1.0086],[1.7222,1.1058],[1.7222,1.3558],[1.7326,1.3663],[1.8368,1.3246],[1.9271,1.2621],[1.9931,1.1961],[2.0347,1.1406],[2.0764,1.0642],[2.0764,1.0433],[2.0972,1.0017],[2.0972,0.9531],[2.1111,0.9183],[2.1111,0.8142],[2.0972,0.7794],[2.0972,0.7308],[2.0833,0.7100],[2.0764,0.6683],[2.0139,0.5642],[1.9271,0.4704],[1.8715,0.4288],[1.7813,0.3801],[1.6146,0.3385],[1.4410,0.3454],[1.3299,0.3801],[1.2188,0.4426],[1.1111,0.5433],[1.0625,0.6128],[1.0208,0.6961],[1.0139,0.7517],[1.0000,0.7794],[0.9931,0.8767],[1.0000,0.8836],[1.0000,0.9461],[1.0139,0.9808],[1.0208,1.0364],[1.0625,1.1197],[1.1042,1.1822],[1.1910,1.2690],[1.2813,1.3315]],"holes":[]}],"orangeShapes":[{"outer":[[1.5347,1.1544],[1.5660,1.1579],[1.5833,1.1406],[1.6597,1.0364],[1.7431,0.8767],[1.7431,0.8003],[1.7222,0.7517],[1.6424,0.6718],[1.6215,0.6718],[1.6007,0.6579],[1.5104,0.6579],[1.4688,0.6718],[1.4167,0.7100],[1.3681,0.7864],[1.3681,0.8836],[1.3889,0.9114],[1.4167,0.9878]]}]};
       const PUMPING_SYSTEMS_URL = "data:image/png;base64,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";
 
       const container = document.getElementById('canvas-container');
@@ -184,7 +183,7 @@
       scene.fog = new THREE.FogExp2(0x070a12, 0.022);
 
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
-      camera.position.set(4.1, 1.95, 5.9);
+      camera.position.set(4.0, 1.90, 5.8);
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -199,13 +198,13 @@
       const controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
-      controls.target.set(0.05, 0.95, 0);
+      controls.target.set(0.0, 0.90, 0);
       controls.maxPolarAngle = Math.PI * 0.495;
       controls.minDistance = 1.4;
       controls.maxDistance = 16;
 
       // =========================================================
-      // 1. EVENT FLOOR & PROCEDURAL TEXTURES
+      // 1. FLOOR & PAINTED WOOD TEXTURES
       // =========================================================
       function createFloorTexture() {
         const size = 512;
@@ -231,23 +230,34 @@
         return tex;
       }
 
-      function createNavySatinTexture() {
-        const w = 512, h = 512;
+      // Subtle matte-satin painted MDF/wood micro-grain texture
+      function createPaintedWoodTexture(baseHex, grainAlpha) {
+        const size = 512;
         const c = document.createElement('canvas');
-        c.width = w; c.height = h;
+        c.width = c.height = size;
         const ctx = c.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#071438');
-        grad.addColorStop(0.5, '#0a1d4f');
-        grad.addColorStop(1, '#081740');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = baseHex;
+        ctx.fillRect(0, 0, size, size);
 
-        for (let x = 0; x < w; x += 4) {
-          ctx.fillStyle = x % 8 === 0 ? 'rgba(255,255,255,0.014)' : 'rgba(0,0,0,0.018)';
-          ctx.fillRect(x, 0, 2, h);
+        // Very subtle brushed paint / MDF wood grain
+        for (let y = 0; y < size; y += 2) {
+          ctx.fillStyle = y % 4 === 0
+            ? `rgba(255,255,255,${grainAlpha})`
+            : `rgba(0,0,0,${grainAlpha * 0.85})`;
+          ctx.fillRect(0, y, size, 1);
         }
+        const img = ctx.getImageData(0, 0, size, size);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const n = (Math.random() - 0.5) * 4;
+          img.data[i] = Math.max(0, Math.min(255, img.data[i] + n));
+          img.data[i + 1] = Math.max(0, Math.min(255, img.data[i + 1] + n));
+          img.data[i + 2] = Math.max(0, Math.min(255, img.data[i + 2] + n));
+        }
+        ctx.putImageData(img, 0, 0);
+
         const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
         tex.anisotropy = 8;
         tex.encoding = THREE.sRGBEncoding;
         return tex;
@@ -264,7 +274,7 @@
       scene.add(floor);
 
       // =========================================================
-      // 2. ROOT SCULPTURE GROUP + TWO-TIER ARCHITECTURAL PLINTH
+      // 2. SEAMLESS PAINTED WOODEN PLINTH BASE (ZERO METAL)
       // =========================================================
       const sculptureRoot = new THREE.Group();
       scene.add(sculptureRoot);
@@ -272,19 +282,18 @@
       const plinthGroup = new THREE.Group();
       sculptureRoot.add(plinthGroup);
 
-      // Recessed dark steel toe-kick sub-base
-      const subBaseMat = new THREE.MeshStandardMaterial({
-        color: 0x0c101a,
+      // Clean recessed dark wooden toe-kick
+      const toeKickMat = new THREE.MeshStandardMaterial({
+        color: 0x060d20,
         roughness: 0.55,
-        metalness: 0.45
+        metalness: 0.0
       });
-      const subBase = new THREE.Mesh(new THREE.BoxGeometry(4.64, 0.06, 0.90), subBaseMat);
-      subBase.position.set(0, 0.03, 0);
-      subBase.castShadow = true;
-      subBase.receiveShadow = true;
-      plinthGroup.add(subBase);
+      const toeKick = new THREE.Mesh(new THREE.BoxGeometry(4.56, 0.05, 0.78), toeKickMat);
+      toeKick.position.set(0, 0.025, 0);
+      toeKick.castShadow = true;
+      toeKick.receiveShadow = true;
+      plinthGroup.add(toeKick);
 
-      // Helper for rounded rectangle shape
       function createRoundedRectShape(w, d, r) {
         const hw = w / 2, hd = d / 2;
         const s = new THREE.Shape();
@@ -301,78 +310,57 @@
         return s;
       }
 
-      // Main navy plinth deck (4.90m x 1.12m, y = 0.06 .. 0.38)
-      const plinthW = 4.90;
-      const plinthD = 1.12;
-      const plinthH = 0.32;
-      const plinthTopY = 0.38;
-
-      const plinthShape = createRoundedRectShape(plinthW, plinthD, 0.08);
+      // Monolithic painted matte-satin navy wood plinth (4.80m x 0.92m, y = 0.05 .. 0.34)
+      const plinthW = 4.80;
+      const plinthD = 0.92;
+      const plinthH = 0.29;
+      const plinthShape = createRoundedRectShape(plinthW, plinthD, 0.06);
       const plinthGeo = new THREE.ExtrudeGeometry(plinthShape, {
         depth: plinthH,
         bevelEnabled: true,
-        bevelThickness: 0.008,
-        bevelSize: 0.008,
+        bevelThickness: 0.006,
+        bevelSize: 0.006,
         bevelSegments: 2,
         curveSegments: 16
       });
       plinthGeo.rotateX(-Math.PI / 2);
 
-      const navyPlinthMat = new THREE.MeshStandardMaterial({
-        map: createNavySatinTexture(),
-        roughness: 0.34,
-        metalness: 0.14
+      const navyWoodMat = new THREE.MeshStandardMaterial({
+        map: createPaintedWoodTexture('#0a1b47', 0.015),
+        roughness: 0.46,
+        metalness: 0.0
       });
-      const plinthDeck = new THREE.Mesh(plinthGeo, navyPlinthMat);
-      plinthDeck.position.y = 0.06;
+      const plinthDeck = new THREE.Mesh(plinthGeo, navyWoodMat);
+      plinthDeck.position.y = 0.05;
       plinthDeck.castShadow = true;
       plinthDeck.receiveShadow = true;
       plinthGroup.add(plinthDeck);
 
-      // Brushed stainless top bezel trim ring
-      const steelMat = new THREE.MeshStandardMaterial({
-        color: 0xc4cfdf,
-        roughness: 0.24,
-        metalness: 0.88
-      });
-      const bezelOuter = createRoundedRectShape(plinthW + 0.025, plinthD + 0.025, 0.085);
-      const bezelHole = createRoundedRectShape(plinthW - 0.035, plinthD - 0.035, 0.07);
-      bezelOuter.holes.push(bezelHole);
-      const bezelGeo = new THREE.ExtrudeGeometry(bezelOuter, {
-        depth: 0.014,
-        bevelEnabled: false,
-        curveSegments: 16
-      });
-      bezelGeo.rotateX(-Math.PI / 2);
-      const bezelMesh = new THREE.Mesh(bezelGeo, steelMat);
-      bezelMesh.position.y = 0.372;
-      plinthGroup.add(bezelMesh);
-
-      // Recessed Underglow Blue LED Strip under plinth overhang
+      // Subtle underglow blue LED strip tucked under the overhang
       const ledStripMat = new THREE.MeshBasicMaterial({ color: 0x2b8cff });
-      const ledRailOuter = createRoundedRectShape(4.74, 0.96, 0.05);
-      const ledRailInner = createRoundedRectShape(4.66, 0.88, 0.04);
+      const ledRailOuter = createRoundedRectShape(4.64, 0.82, 0.04);
+      const ledRailInner = createRoundedRectShape(4.56, 0.74, 0.03);
       ledRailOuter.holes.push(ledRailInner);
-      const ledRailGeo = new THREE.ExtrudeGeometry(ledRailOuter, { depth: 0.01, bevelEnabled: false });
+      const ledRailGeo = new THREE.ExtrudeGeometry(ledRailOuter, { depth: 0.008, bevelEnabled: false });
       ledRailGeo.rotateX(-Math.PI / 2);
       const ledRail = new THREE.Mesh(ledRailGeo, ledStripMat);
-      ledRail.position.y = 0.052;
+      ledRail.position.y = 0.044;
       plinthGroup.add(ledRail);
 
       const ledLights = [];
       [
-        [-1.9, 0.06,  0.56],
-        [ 0.0, 0.06,  0.56],
-        [ 1.9, 0.06,  0.56],
-        [ 0.0, 0.06, -0.56]
+        [-1.8, 0.05,  0.46],
+        [ 0.0, 0.05,  0.46],
+        [ 1.8, 0.05,  0.46],
+        [ 0.0, 0.05, -0.46]
       ].forEach(([lx, ly, lz]) => {
-        const pl = new THREE.PointLight(0x1e6fff, 0.75, 2.4, 2.0);
+        const pl = new THREE.PointLight(0x1e6fff, 0.55, 2.2, 2.0);
         pl.position.set(lx, ly, lz);
         plinthGroup.add(pl);
         ledLights.push(pl);
       });
 
-      // Front Fascia 3D Acrylic "Pumping Systems" Sign on the Plinth
+      // Front Fascia White-Painted Wooden "Pumping Systems" Sign
       const texLoader = new THREE.TextureLoader();
       const pumpingTex = texLoader.load(PUMPING_SYSTEMS_URL);
       pumpingTex.encoding = THREE.sRGBEncoding;
@@ -382,374 +370,142 @@
 
       const fasciaGroup = new THREE.Group();
       const fasciaGeo = new THREE.PlaneGeometry(1.48, 0.24);
-      for (let i = 0; i < 6; i++) {
-        const isFront = i === 5;
+      for (let i = 0; i < 5; i++) {
+        const isFront = i === 4;
         const mat = isFront
-          ? new THREE.MeshPhysicalMaterial({
+          ? new THREE.MeshStandardMaterial({
               map: pumpingTex,
               transparent: true,
               alphaTest: 0.05,
-              roughness: 0.10,
-              metalness: 0.04,
-              clearcoat: 1.0,
-              clearcoatRoughness: 0.06,
+              roughness: 0.44,
+              metalness: 0.0,
               color: 0xffffff,
               side: THREE.DoubleSide
             })
-          : new THREE.MeshPhysicalMaterial({
+          : new THREE.MeshStandardMaterial({
               map: pumpingTex,
               transparent: false,
               alphaTest: 0.48,
-              roughness: 0.24,
-              metalness: 0.04,
-              clearcoat: 0.85,
-              color: 0xd8e0ec,
+              roughness: 0.48,
+              metalness: 0.0,
+              color: 0xe6e3dc,
               side: THREE.DoubleSide
             });
         const p = new THREE.Mesh(fasciaGeo, mat);
-        p.position.z = (i / 5) * 0.014;
+        p.position.z = (i / 4) * 0.012;
         p.castShadow = isFront;
         fasciaGroup.add(p);
       }
-      fasciaGroup.position.set(0.94, 0.22, 0.568);
+      fasciaGroup.position.set(0.94, 0.195, 0.466);
       plinthGroup.add(fasciaGroup);
 
       // =========================================================
-      // 3. 3D EXTRUDED "Cleo" LETTERS + GLOSSY ORANGE DROPLET
+      // 3. EXACT-SILHOUETTE PAINTED WHITE WOOD "Cleo" + ORANGE DROPLET
       // =========================================================
       const lettersGroup = new THREE.Group();
       sculptureRoot.add(lettersGroup);
 
-      const letterFaceMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf7f5f0,
-        roughness: 0.18,
-        metalness: 0.04,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.12
+      const woodWhiteTex = createPaintedWoodTexture('#f6f4ef', 0.012);
+      const woodWhiteFaceMat = new THREE.MeshStandardMaterial({
+        map: woodWhiteTex,
+        roughness: 0.44,
+        metalness: 0.0
       });
-      const letterSideMat = new THREE.MeshPhysicalMaterial({
-        color: 0xebe8e1,
-        roughness: 0.22,
-        metalness: 0.04,
-        clearcoat: 0.70,
-        clearcoatRoughness: 0.16
+      const woodWhiteSideMat = new THREE.MeshStandardMaterial({
+        color: 0xece9e2,
+        roughness: 0.48,
+        metalness: 0.0
       });
 
-      const letterDepth = 0.32;
-      const extrudeOpts = {
-        depth: letterDepth,
-        bevelEnabled: true,
-        bevelThickness: 0.014,
-        bevelSize: 0.014,
-        bevelSegments: 4,
-        curveSegments: 48
-      };
-
-      // --- Letter C (center -1.41, 1.07, rOut 0.70, rIn 0.45) ---
-      function buildCGeometry() {
-        const cx = -1.41, cy = 1.07, rOut = 0.70, rIn = 0.45;
-        const aGap = 44 * Math.PI / 180;
-        const s = new THREE.Shape();
-        s.absarc(cx, cy, rOut, aGap, Math.PI * 2 - aGap, false);
-        s.lineTo(cx + rIn * Math.cos(Math.PI * 2 - aGap), cy + rIn * Math.sin(Math.PI * 2 - aGap));
-        s.absarc(cx, cy, rIn, Math.PI * 2 - aGap, aGap, true);
-        s.closePath();
-        const geo = new THREE.ExtrudeGeometry(s, extrudeOpts);
-        geo.translate(0, 0, -letterDepth / 2);
-        return geo;
-      }
-
-      // --- Letter l (centered x = -0.535, w = 0.305, y = 0.38 .. 1.80) ---
-      function buildLGeometry() {
-        const x1 = -0.535 - 0.1525, x2 = -0.535 + 0.1525;
-        const y1 = 0.38, y2 = 1.80;
-        const s = new THREE.Shape();
-        s.moveTo(x1, y1);
-        s.lineTo(x2, y1);
-        s.lineTo(x2, y2);
-        s.lineTo(x1, y2);
-        s.closePath();
-        const geo = new THREE.ExtrudeGeometry(s, extrudeOpts);
-        geo.translate(0, 0, -letterDepth / 2);
-        return geo;
-      }
-
-      // --- Letter e (center +0.335, 0.915, rOut 0.535, rIn 0.285) ---
-      function buildEGeometry() {
-        const cx = 0.335, cy = 0.915, rOut = 0.535, rIn = 0.285, halfBar = 0.075;
-        const aBarBotOut = -Math.asin(halfBar / rOut);
-        const aOpen = -44 * Math.PI / 180;
-        const aBarBotIn = -Math.asin(halfBar / rIn);
-
-        const s = new THREE.Shape();
-        s.moveTo(cx + rOut * Math.cos(aBarBotOut), cy - halfBar);
-        s.absarc(cx, cy, rOut, aBarBotOut, Math.PI * 2 + aOpen, false);
-        s.lineTo(cx + rIn * Math.cos(aOpen), cy + rIn * Math.sin(aOpen));
-        s.absarc(cx, cy, rIn, Math.PI * 2 + aOpen, Math.PI * 2 + aBarBotIn, true);
-        s.lineTo(cx + rOut * Math.cos(aBarBotOut), cy - halfBar);
-        s.closePath();
-
-        // Upper D-shaped counter hole
-        const aHole = Math.asin(halfBar / rIn);
-        const hole = new THREE.Path();
-        hole.absarc(cx, cy, rIn, aHole, Math.PI - aHole, false);
-        hole.closePath();
-        s.holes.push(hole);
-
-        const geo = new THREE.ExtrudeGeometry(s, extrudeOpts);
-        geo.translate(0, 0, -letterDepth / 2);
-        return geo;
-      }
-
-      // --- Letter o (U-shaped open ring, center +1.55, 0.935, rOut 0.555, rIn 0.285, halfSlot 0.175) ---
-      function buildOGeometry() {
-        const cx = 1.55, cy = 0.935, rOut = 0.555, rIn = 0.285, halfSlot = 0.175;
-        const yTopOut = Math.sqrt(rOut * rOut - halfSlot * halfSlot);
-        const yTopIn = Math.sqrt(rIn * rIn - halfSlot * halfSlot);
-        const aOR = Math.atan2(yTopOut, halfSlot);
-        const aOL = Math.PI - aOR;
-        const aIR = Math.atan2(yTopIn, halfSlot);
-        const aIL = Math.PI - aIR;
-
-        const s = new THREE.Shape();
-        s.moveTo(cx - halfSlot, cy + yTopOut);
-        s.absarc(cx, cy, rOut, aOL, Math.PI * 2 + aOR, false);
-        s.lineTo(cx + halfSlot, cy + yTopIn);
-        s.absarc(cx, cy, rIn, aIR, aIL - Math.PI * 2, true);
-        s.closePath();
-
-        const geo = new THREE.ExtrudeGeometry(s, extrudeOpts);
-        geo.translate(0, 0, -letterDepth / 2);
-        return geo;
-      }
-
-      [buildCGeometry(), buildLGeometry(), buildEGeometry(), buildOGeometry()].forEach(geo => {
-        const m = new THREE.Mesh(geo, [letterFaceMat, letterSideMat]);
-        m.castShadow = true;
-        m.receiveShadow = true;
-        lettersGroup.add(m);
-      });
-
-      // --- 3D Sculpted Glossy Orange Droplet (LatheGeometry inside 'o') ---
-      const dropPts = [];
-      const dropH = 0.48;
-      const dropR = 0.185;
-      const steps = 36;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const y = t * dropH;
-        const r = dropR * Math.pow(Math.sin(Math.PI * t), 0.72) * (1.0 - 0.65 * Math.pow(t, 1.55));
-        dropPts.push(new THREE.Vector2(Math.max(0, r), y));
-      }
-      const dropGeo = new THREE.LatheGeometry(dropPts, 40);
-      dropGeo.scale(1.0, 1.0, 0.72);
-
-      const dropMat = new THREE.MeshPhysicalMaterial({
+      const woodOrangeMat = new THREE.MeshStandardMaterial({
         color: 0xf26f16,
-        emissive: 0xd94e04,
-        emissiveIntensity: 0.22,
-        roughness: 0.10,
-        metalness: 0.05,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05
-      });
-      const dropletMesh = new THREE.Mesh(dropGeo, dropMat);
-      dropletMesh.position.set(1.55, 0.74, 0);
-      dropletMesh.castShadow = true;
-      dropletMesh.receiveShadow = true;
-      lettersGroup.add(dropletMesh);
-
-      // =========================================================
-      // 4. ENGINEERED STAINLESS STEEL BASES, GUSSETS, TIE-BAR & DROPLET PINS
-      // =========================================================
-      const jointsGroup = new THREE.Group();
-      sculptureRoot.add(jointsGroup);
-
-      const darkSteelMat = new THREE.MeshStandardMaterial({
-        color: 0x3b4559,
-        roughness: 0.35,
-        metalness: 0.85
+        roughness: 0.36,
+        metalness: 0.0
       });
 
-      function addHexBolt(x, y, z, rotX = 0) {
-        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.016, 6), darkSteelMat);
-        bolt.position.set(x, y, z);
-        if (rotX) bolt.rotation.x = rotX;
-        jointsGroup.add(bolt);
-      }
-
-      // A. Contoured Bottom Saddle Cradles for curved letters C, e, o
-      function addSaddleCradle(cx, width, curveRadius) {
-        const g = new THREE.Group();
-        const cradleD = 0.40;
-        const cradleH = 0.075;
-
-        // Flat bolted floor plate
-        const plate = new THREE.Mesh(new THREE.BoxGeometry(width + 0.10, 0.018, cradleD + 0.08), steelMat);
-        plate.position.set(cx, plinthTopY + 0.009, 0);
-        plate.castShadow = true;
-        plate.receiveShadow = true;
-        g.add(plate);
-
-        // 4 corner hex bolts anchoring plate to plinth
-        [-1, 1].forEach(sx => {
-          [-1, 1].forEach(sz => {
-            addHexBolt(cx + sx * (width * 0.48), plinthTopY + 0.022, sz * (cradleD * 0.48));
-          });
-        });
-
-        // Contoured saddle blocks flanking the bottom curve
+      function buildShapeFromContour(outerPts, holeLists) {
         const s = new THREE.Shape();
-        const hw = width / 2;
-        s.moveTo(-hw, 0);
-        s.lineTo(hw, 0);
-        s.lineTo(hw, cradleH);
-        const segs = 16;
-        for (let i = 0; i <= segs; i++) {
-          const x = hw - (i / segs) * width;
-          const dy = curveRadius - Math.sqrt(Math.max(0, curveRadius * curveRadius - x * x));
-          s.lineTo(x, 0.012 + dy);
+        s.moveTo(outerPts[0][0], outerPts[0][1]);
+        for (let i = 1; i < outerPts.length; i++) {
+          s.lineTo(outerPts[i][0], outerPts[i][1]);
         }
         s.closePath();
 
-        const saddleGeo = new THREE.ExtrudeGeometry(s, { depth: cradleD, bevelEnabled: false });
-        saddleGeo.translate(0, 0, -cradleD / 2);
-        const saddleMesh = new THREE.Mesh(saddleGeo, steelMat);
-        saddleMesh.position.set(cx, plinthTopY + 0.012, 0);
-        saddleMesh.castShadow = true;
-        g.add(saddleMesh);
-
-        jointsGroup.add(g);
+        if (holeLists && holeLists.length) {
+          holeLists.forEach(holePts => {
+            const h = new THREE.Path();
+            h.moveTo(holePts[0][0], holePts[0][1]);
+            for (let i = 1; i < holePts.length; i++) {
+              h.lineTo(holePts[i][0], holePts[i][1]);
+            }
+            h.closePath();
+            s.holes.push(h);
+          });
+        }
+        return s;
       }
 
-      addSaddleCradle(-1.41, 0.56, 0.70);   // C cradle
-      addSaddleCradle( 0.335, 0.48, 0.535); // e cradle
-      addSaddleCradle( 1.55, 0.50, 0.555);  // o cradle
+      function applyWorldPlanarUVs(geometry) {
+        const pos = geometry.attributes.position;
+        const uv = geometry.attributes.uv;
+        for (let i = 0; i < pos.count; i++) {
+          uv.setXY(i, pos.getX(i) * 0.45, pos.getY(i) * 0.45);
+        }
+        uv.needsUpdate = true;
+      }
 
-      // Rectangular Steel Base Flange for 'l'
-      const lFlange = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.022, 0.44), steelMat);
-      lFlange.position.set(-0.535, plinthTopY + 0.011, 0);
-      lFlange.castShadow = true;
-      jointsGroup.add(lFlange);
-      [-1, 1].forEach(sx => {
-        [-1, 1].forEach(sz => {
-          addHexBolt(-0.535 + sx * 0.175, plinthTopY + 0.026, sz * 0.175);
+      // Extrude exact traced white wooden letters (depth = 0.30m)
+      CLEO_CONTOURS.whiteShapes.forEach(item => {
+        const shape = buildShapeFromContour(item.outer, item.holes);
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.30,
+          bevelEnabled: true,
+          bevelThickness: 0.006,
+          bevelSize: 0.006,
+          bevelSegments: 2
         });
+        geo.translate(0, 0, -0.15);
+        applyWorldPlanarUVs(geo);
+
+        const mesh = new THREE.Mesh(geo, [woodWhiteFaceMat, woodWhiteSideMat]);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        lettersGroup.add(mesh);
       });
 
-      // B. Rear Triangular L-Gusset Brackets behind C, l, e, o
-      function addRearLGusset(cx, height) {
-        const g = new THREE.Group();
-        const zBack = -0.172;
-        const zFoot = -0.44;
+      // Extrude exact traced orange painted wooden droplet (depth = 0.24m)
+      CLEO_CONTOURS.orangeShapes.forEach(item => {
+        const shape = buildShapeFromContour(item.outer, []);
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.24,
+          bevelEnabled: true,
+          bevelThickness: 0.008,
+          bevelSize: 0.008,
+          bevelSegments: 3
+        });
+        geo.translate(0, 0, -0.12);
 
-        // Horizontal foot plate on plinth
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.018, 0.28), steelMat);
-        foot.position.set(cx, plinthTopY + 0.009, (zBack + zFoot) / 2);
-        foot.castShadow = true;
-        g.add(foot);
-        addHexBolt(cx - 0.045, plinthTopY + 0.022, zFoot + 0.045);
-        addHexBolt(cx + 0.045, plinthTopY + 0.022, zFoot + 0.045);
+        const mesh = new THREE.Mesh(geo, woodOrangeMat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        lettersGroup.add(mesh);
+      });
 
-        // Vertical backing plate against letter back
-        const vPlate = new THREE.Mesh(new THREE.BoxGeometry(0.16, height, 0.018), steelMat);
-        vPlate.position.set(cx, plinthTopY + height / 2, zBack - 0.009);
-        vPlate.castShadow = true;
-        g.add(vPlate);
-        addHexBolt(cx - 0.045, plinthTopY + height - 0.05, zBack - 0.022, Math.PI / 2);
-        addHexBolt(cx + 0.045, plinthTopY + height - 0.05, zBack - 0.022, Math.PI / 2);
-
-        // Triangular gusset rib
-        const ribShape = new THREE.Shape();
-        ribShape.moveTo(0, 0);
-        ribShape.lineTo(0.25, 0);
-        ribShape.lineTo(0, height - 0.04);
-        ribShape.closePath();
-        const ribGeo = new THREE.ExtrudeGeometry(ribShape, { depth: 0.016, bevelEnabled: false });
-        ribGeo.rotateY(Math.PI / 2);
-        const rib = new THREE.Mesh(ribGeo, steelMat);
-        rib.position.set(cx - 0.008, plinthTopY + 0.018, zBack - 0.018);
-        rib.castShadow = true;
-        g.add(rib);
-
-        jointsGroup.add(g);
-      }
-
-      addRearLGusset(-1.41, 0.48);
-      addRearLGusset(-0.535, 0.54);
-      addRearLGusset( 0.335, 0.38);
-      addRearLGusset( 1.55, 0.38);
-
-      // C. Rear Horizontal Brushed-Steel Tie-Bar Spine + Standoff Collars
-      const tieY = 0.90;
-      const tieZ = -0.23;
-      const tieLen = 3.50;
-      const tieBar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, tieLen, 20), steelMat);
-      tieBar.rotation.z = Math.PI / 2;
-      tieBar.position.set(0.08, tieY, tieZ);
-      tieBar.castShadow = true;
-      jointsGroup.add(tieBar);
-
-      function addTieStandoff(sx, sy) {
-        // Standoff pin from letter back (-0.17) to tie-bar (-0.23)
-        const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.075, 16), steelMat);
-        pin.rotation.x = Math.PI / 2;
-        pin.position.set(sx, sy, -0.202);
-        jointsGroup.add(pin);
-
-        // Collar clamp on tie-bar
-        const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.036, 20), darkSteelMat);
-        collar.rotation.z = Math.PI / 2;
-        collar.position.set(sx, sy, tieZ);
-        jointsGroup.add(collar);
-
-        // Flange disc on letter back
-        const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.012, 20), steelMat);
-        flange.rotation.x = Math.PI / 2;
-        flange.position.set(sx, sy, -0.174);
-        jointsGroup.add(flange);
-      }
-
-      addTieStandoff(-1.98, tieY); // C spine
-      addTieStandoff(-0.535, tieY); // l spine
-      addTieStandoff( 0.335, tieY); // e crossbar center
-      addTieStandoff( 1.13, tieY);  // o left leg
-      addTieStandoff( 1.97, tieY);  // o right leg
-
-      // D. Floating Orange Droplet Structural Connectors (Hero Joint!)
-      // 1. Bottom Vertical Standoff Stem rising from 'o' inner saddle (y=0.65) to droplet bottom (y=0.76)
-      const dropStem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.13, 20), steelMat);
-      dropStem.position.set(1.55, 0.705, 0);
-      dropStem.castShadow = true;
-      jointsGroup.add(dropStem);
-
-      const dropBotCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.034, 0.016, 24), darkSteelMat);
-      dropBotCollar.position.set(1.55, 0.652, 0);
-      jointsGroup.add(dropBotCollar);
-
-      const dropTopCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.026, 0.016, 24), darkSteelMat);
-      dropTopCollar.position.set(1.55, 0.752, 0);
-      jointsGroup.add(dropTopCollar);
-
-      // 2. Rear Horizontal Stabilizer Pin connecting rear of droplet (z=-0.10) to rear tie-bar (z=-0.23)
-      const dropRearPin = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.14, 16), steelMat);
-      dropRearPin.rotation.x = Math.PI / 2;
-      dropRearPin.position.set(1.55, tieY, -0.165);
-      dropRearPin.castShadow = true;
-      jointsGroup.add(dropRearPin);
-
-      const dropRearCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.034, 20), darkSteelMat);
-      dropRearCollar.rotation.z = Math.PI / 2;
-      dropRearCollar.position.set(1.55, tieY, tieZ);
-      jointsGroup.add(dropRearCollar);
-
-      const dropRearFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.012, 20), steelMat);
-      dropRearFlange.rotation.x = Math.PI / 2;
-      dropRearFlange.position.set(1.55, tieY, -0.104);
-      jointsGroup.add(dropRearFlange);
+      // Minimal virtually-invisible clear acrylic fin beneath the orange droplet into 'o' cradle (zero metal)
+      const clearAcrylicMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.20,
+        roughness: 0.08,
+        metalness: 0.0,
+        depthWrite: false
+      });
+      const clearFin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.014), clearAcrylicMat);
+      clearFin.position.set(1.556, 0.61, 0);
+      lettersGroup.add(clearFin);
 
       // =========================================================
-      // 5. BALANCED FRONT + REAR STUDIO LIGHTING
+      // 4. EVENT HALL STUDIO LIGHTING
       // =========================================================
       const ambient = new THREE.AmbientLight(0xdbe6ff, 0.52);
       scene.add(ambient);
@@ -757,7 +513,7 @@
       const hemi = new THREE.HemisphereLight(0xdce8ff, 0x101420, 0.55);
       scene.add(hemi);
 
-      const frontKey = new THREE.SpotLight(0xfff7ed, 1.95, 24, Math.PI / 3.5, 0.45, 1.2);
+      const frontKey = new THREE.SpotLight(0xfff7ed, 1.90, 24, Math.PI / 3.5, 0.45, 1.2);
       frontKey.position.set(3.8, 6.2, 5.8);
       frontKey.target.position.set(0, 0.9, 0);
       frontKey.castShadow = true;
@@ -765,27 +521,27 @@
       frontKey.shadow.bias = -0.0005;
       scene.add(frontKey, frontKey.target);
 
-      const rearKey = new THREE.SpotLight(0xeef5ff, 1.65, 24, Math.PI / 3.5, 0.45, 1.2);
+      const rearKey = new THREE.SpotLight(0xeef5ff, 1.50, 24, Math.PI / 3.5, 0.45, 1.2);
       rearKey.position.set(-3.2, 5.5, -5.8);
-      rearKey.target.position.set(0.2, 0.9, -0.2);
+      rearKey.target.position.set(0, 0.9, 0);
       rearKey.castShadow = true;
       rearKey.shadow.mapSize.set(1024, 1024);
       rearKey.shadow.bias = -0.0005;
       scene.add(rearKey, rearKey.target);
 
-      const fillLeft = new THREE.DirectionalLight(0xa4c4ff, 0.55);
+      const fillLeft = new THREE.DirectionalLight(0xa4c4ff, 0.52);
       fillLeft.position.set(-5.0, 3.5, 4.0);
       scene.add(fillLeft);
 
       // =========================================================
-      // 6. CAMERA PRESETS, X-RAY JOINTS & GLB EXPORT
+      // 5. CAMERA PRESETS & CONTROLS
       // =========================================================
       const camPresets = {
-        hero:    { pos: [4.1, 1.95, 5.9],   target: [0.05, 0.95, 0] },
-        front:   { pos: [0.0, 1.25, 6.2],   target: [0.05, 0.95, 0] },
-        rear:    { pos: [-2.4, 1.45, -4.6], target: [0.10, 0.88, -0.15] },
-        droplet: { pos: [2.45, 1.15, -1.55], target: [1.55, 0.84, -0.08] },
-        top:     { pos: [0.0, 6.8, 1.3],    target: [0.05, 0.70, 0] }
+        hero:  { pos: [4.0, 1.90, 5.8],  target: [0.0, 0.90, 0] },
+        front: { pos: [0.0, 1.20, 6.1],  target: [0.0, 0.90, 0] },
+        side:  { pos: [5.4, 1.25, 0.6],  target: [0.0, 0.90, 0] },
+        back:  { pos: [0.0, 1.25, -6.1], target: [0.0, 0.90, 0] },
+        top:   { pos: [0.0, 6.6, 1.2],   target: [0.0, 0.65, 0] }
       };
 
       let camAnim = null;
@@ -804,23 +560,11 @@
         });
       });
 
-      let xrayOn = false;
-      document.getElementById('toggleXray').addEventListener('click', (e) => {
-        xrayOn = !xrayOn;
-        e.target.classList.toggle('active', xrayOn);
-        [letterFaceMat, letterSideMat].forEach(m => {
-          m.transparent = xrayOn;
-          m.opacity = xrayOn ? 0.30 : 1.0;
-          m.depthWrite = !xrayOn;
-          m.needsUpdate = true;
-        });
-      });
-
       const ledRange = document.getElementById('ledRange');
       ledRange.addEventListener('input', () => {
         const v = parseFloat(ledRange.value);
         ledLights.forEach(l => { l.intensity = v; });
-        ledStripMat.color.setHex(0x2b8cff).multiplyScalar(Math.max(0.15, v / 0.75));
+        ledStripMat.color.setHex(0x2b8cff).multiplyScalar(Math.max(0.15, v / 0.55));
       });
 
       const rotateBtn = document.getElementById('toggleRotate');
@@ -834,7 +578,7 @@
       document.getElementById('toggleWire').addEventListener('click', (e) => {
         wireOn = !wireOn;
         e.target.classList.toggle('active', wireOn);
-        [navyPlinthMat, letterFaceMat, letterSideMat, steelMat].forEach(m => { m.wireframe = wireOn; });
+        [navyWoodMat, woodWhiteFaceMat, woodWhiteSideMat, woodOrangeMat].forEach(m => { m.wireframe = wireOn; });
       });
 
       document.getElementById('exportGlb').addEventListener('click', () => {
@@ -846,7 +590,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'cleo-floor-logo-sculpture-3d.glb';
+            a.download = 'cleo-painted-wood-logo-3d.glb';
             a.click();
             URL.revokeObjectURL(url);
           },
