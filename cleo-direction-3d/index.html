@@ -133,9 +133,9 @@
   </div>
 
   <div class="specs-badge">
-    <div><span class="dot" style="background:#0a1b47;"></span><strong>Totem:</strong> 2.20m &times; 1.22m &times; 18 cm Flat-Printed Navy</div>
-    <div><span class="dot" style="background:#e0620b;"></span><strong>3D Arrow:</strong> Raised +4.3 cm Relief (Front &amp; Back)</div>
-    <div><span class="dot" style="background:#df610a;"></span><strong>Base:</strong> Solid Orange Floor Plinth (1.38m &times; 56 cm)</div>
+    <div><span class="dot" style="background:#07153a;"></span><strong>Totem:</strong> 2.20m &times; 1.22m &times; 18 cm Flat-Printed Navy</div>
+    <div><span class="dot" style="background:#d3640a;"></span><strong>3D Arrow:</strong> Raised +4.3 cm Relief (Front &amp; Back)</div>
+    <div><span class="dot" style="background:#d66308;"></span><strong>Base:</strong> Solid Orange Floor Plinth (1.38m &times; 56 cm)</div>
   </div>
 
   <div class="hud-controls">
@@ -296,7 +296,7 @@
       bodyGeo.translate(0, 0, -bodyDepth / 2);
 
       const bodyWrapMat = new THREE.MeshStandardMaterial({
-        color: 0x07153a,
+        color: new THREE.Color(0x07153a).convertSRGBToLinear(),
         roughness: 0.48,
         metalness: 0.06
       });
@@ -369,9 +369,9 @@
       arrowGeo.translate(0, 0, -arrowDepth / 2);
 
       const orangeArrowMat = new THREE.MeshStandardMaterial({
-        color: 0xe0620b,
-        roughness: 0.30,
-        metalness: 0.04
+        color: new THREE.Color(0xd3640a).convertSRGBToLinear(),
+        roughness: 0.34,
+        metalness: 0.02
       });
       const arrowMesh = new THREE.Mesh(arrowGeo, orangeArrowMat);
       arrowMesh.castShadow = true;
@@ -409,9 +409,9 @@
       baseGeo.rotateX(-Math.PI / 2);
 
       const orangeBaseMat = new THREE.MeshStandardMaterial({
-        color: 0xdf610a,
-        roughness: 0.36,
-        metalness: 0.04
+        color: new THREE.Color(0xd66308).convertSRGBToLinear(),
+        roughness: 0.38,
+        metalness: 0.02
       });
       const baseSlab = new THREE.Mesh(baseGeo, orangeBaseMat);
       baseSlab.position.y = 0.0;
