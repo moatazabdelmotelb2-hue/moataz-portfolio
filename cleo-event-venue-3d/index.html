@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cleo Pumping Systems — Full 3D Event Venue Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #060a14;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    #canvas-container { width: 100%; height: 100%; position: relative; cursor: grab; }
+    #canvas-container:active { cursor: grabbing; }
+
+    .glass {
+      background: rgba(8, 13, 27, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    #top-bar {
+      position: fixed; top: 14px; left: 14px; right: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 16px; border-radius: 14px;
+      z-index: 20; pointer-events: auto; flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; color: #f8fafc; }
+    .brand p { font-size: 11px; color: #94a3b8; }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e; box-shadow: 0 0 8px #22c55e;
+    }
+
+    .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: rgba(30, 41, 59, 0.78); color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    button:hover { background: rgba(51, 65, 85, 0.92); border-color: rgba(56, 189, 248, 0.5); }
+    button.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8; color: #ffffff;
+    }
+    button.accent {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      border-color: #fb923c; color: #ffffff;
+    }
+    button.accent:hover { filter: brightness(1.08); }
+
+    #links-bar {
+      position: fixed; top: 76px; left: 14px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 7px 10px; border-radius: 12px; z-index: 18;
+    }
+    #links-bar span { font-size: 11px; color: #94a3b8; margin-right: 4px; font-weight: 600; }
+    .asset-link {
+      font-size: 11px; font-weight: 600; color: #cbd5e1; text-decoration: none;
+      padding: 4px 9px; border-radius: 7px;
+      background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: all 0.16s ease;
+    }
+    .asset-link:hover { color: #ffffff; border-color: #38bdf8; background: rgba(2, 132, 199, 0.25); }
+
+    #tour-panel {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 14px; border-radius: 16px; z-index: 20;
+      max-width: calc(100vw - 28px);
+    }
+    .tour-stops {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    }
+    .tour-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 11.5px; color: #cbd5e1; flex-wrap: wrap;
+    }
+    .tour-caption { color: #e2e8f0; font-weight: 500; text-align: center; flex: 1; }
+    .nav-btns { display: flex; align-items: center; gap: 6px; }
+
+    #help-card {
+      position: fixed; bottom: 16px; left: 14px;
+      padding: 10px 13px; border-radius: 12px; z-index: 16;
+      font-size: 11px; line-height: 1.55; color: #cbd5e1; max-width: 250px;
+    }
+    #help-card strong { color: #38bdf8; }
+
+    #loading-overlay {
+      position: fixed; inset: 0; background: #050811;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; z-index: 50; transition: opacity 0.45s ease;
+    }
+    #loading-overlay.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.2);
+      border-top-color: #38bdf8; animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 960px) {
+      #help-card { display: none; }
+      #links-bar { top: auto; bottom: 116px; left: 14px; right: 14px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div style="font-size:13px;color:#cbd5e1;font-weight:600;">Loading Live Cleo 3D Event Venue...</div>
+  </div>
+
+  <div id="top-bar" class="glass">
+    <div class="brand">
+      <h1>Cleo Pumping Systems — Full 3D Event Venue</h1>
+      <p>AOI × Cleo Official Launch • Gate → Direction Signs → Double-Face Backdrop → Main Stage, Podium &amp; Cleo Mockup</p>
+    </div>
+    <div class="live-badge" title="Loaded directly from the shared ../cleo-*-3d/model.js modules">
+      <span class="live-dot"></span> Live-Linked Modules
+    </div>
+    <div class="actions">
+      <button id="btn-lighting" class="active">Mode: Event Night</button>
+      <button id="btn-wireframe">Wireframe</button>
+      <button id="btn-export" class="accent">Export .GLB</button>
+    </div>
+  </div>
+
+  <div id="links-bar" class="glass">
+    <span>Source Models:</span>
+    <a class="asset-link" href="../cleo-gate-3d/" target="_blank" rel="noopener">Gate ↗</a>
+    <a class="asset-link" href="../cleo-direction-3d/" target="_blank" rel="noopener">Direction Sign ↗</a>
+    <a class="asset-link" href="../cleo-backdrop-3d/" target="_blank" rel="noopener">Backdrop ↗</a>
+    <a class="asset-link" href="../cleo-podium-3d/" target="_blank" rel="noopener">Podium ↗</a>
+    <a class="asset-link" href="../cleo-logo-3d/" target="_blank" rel="noopener">Cleo Mockup ↗</a>
+  </div>
+
+  <div id="help-card" class="glass">
+    <div><strong>Click Floor / Stage:</strong> Walk smoothly to spot</div>
+    <div><strong>Drag / Scroll:</strong> Look around &amp; zoom</div>
+    <div><strong>W A S D / Arrows:</strong> Free walk inside hall</div>
+    <div><strong>1–8 Keys:</strong> Jump between tour stops</div>
+  </div>
+
+  <div id="tour-panel" class="glass">
+    <div class="tour-stops" id="tour-stops"></div>
+    <div class="tour-nav">
+      <div class="nav-btns">
+        <button id="btn-prev">← Prev</button>
+        <button id="btn-next">Next →</button>
+      </div>
+      <div class="tour-caption" id="tour-caption">Overview — Full Event Hall Layout</div>
+      <div class="nav-btns">
+        <button id="btn-autotour">▶ Auto-Tour</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <!-- Three.js r147 classic stack -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/exporters/GLTFExporter.js"></script>
+
+  <!-- Live-linked shared Cleo model modules: any edit in ../cleo-*-3d/model.js updates here automatically -->
+  <script src="../cleo-gate-3d/model.js"></script>
+  <script src="../cleo-direction-3d/model.js"></script>
+  <script src="../cleo-backdrop-3d/model.js"></script>
+  <script src="../cleo-podium-3d/model.js"></script>
+  <script src="../cleo-logo-3d/model.js"></script>
+
+  <script>
+    (function () {
+      const container = document.getElementById('canvas-container');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060a14);
+      scene.fog = new THREE.FogExp2(0x060a14, 0.0155);
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 160);
+      camera.position.set(11.5, 8.8, 25.5);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.065;
+      controls.target.set(0, 1.8, 1.0);
+      controls.minDistance = 1.6;
+      controls.maxDistance = 42;
+      controls.maxPolarAngle = Math.PI * 0.495;
+
+      // ---- Lighting Rig (concise light budget alongside Gate=5 + Logo=2 PointLights) ----
+      const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.55);
+      scene.add(ambientLight);
+
+      const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.72);
+      hemiLight.position.set(0, 18, 0);
+      scene.add(hemiLight);
+
+      const keyDir = new THREE.DirectionalLight(0xfff7ed, 1.45);
+      keyDir.position.set(10, 16, 14);
+      keyDir.castShadow = true;
+      keyDir.shadow.mapSize.width = 2048;
+      keyDir.shadow.mapSize.height = 2048;
+      keyDir.shadow.camera.near = 1;
+      keyDir.shadow.camera.far = 65;
+      keyDir.shadow.camera.left = -18;
+      keyDir.shadow.camera.right = 18;
+      keyDir.shadow.camera.top = 24;
+      keyDir.shadow.camera.bottom = -22;
+      keyDir.shadow.bias = -0.0005;
+      scene.add(keyDir);
+
+      const gateSpot = new THREE.SpotLight(0xe0f2fe, 1.7, 26, Math.PI / 4.2, 0.48, 1.1);
+      gateSpot.position.set(0, 7.2, 21.2);
+      gateSpot.target.position.set(0, 2.2, 16.0);
+      scene.add(gateSpot);
+      scene.add(gateSpot.target);
+
+      const stageSpot = new THREE.SpotLight(0xfffbeb, 1.85, 30, Math.PI / 3.4, 0.45, 1.05);
+      stageSpot.position.set(0, 7.6, -4.0);
+      stageSpot.target.position.set(0, 1.4, -11.6);
+      scene.add(stageSpot);
+      scene.add(stageSpot.target);
+
+      const backdropFill = new THREE.DirectionalLight(0xc7d2fe, 0.65);
+      backdropFill.position.set(-14, 7, -6);
+      scene.add(backdropFill);
+
+      // Tracked materials & scene roots
+      const venueRoot = new THREE.Group();
+      venueRoot.name = 'CleoEventVenue';
+      scene.add(venueRoot);
+
+      const walkableMeshes = [];
+      const wireframeMats = [];
+      const emissiveMats = [];
+
+      // ---- Textures & Helpers ----
+      function makeFloorTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0e1525';
+        ctx.fillRect(0, 0, 512, 512);
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, 'rgba(30, 41, 59, 0.35)');
+        grad.addColorStop(1, 'rgba(15, 23, 42, 0.15)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, 510, 510);
+        ctx.beginPath();
+        ctx.moveTo(256, 0); ctx.lineTo(256, 512);
+        ctx.moveTo(0, 256); ctx.lineTo(512, 256);
+        ctx.stroke();
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(22, 27);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      function makeCarpetTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0a1938';
+        ctx.fillRect(0, 0, 512, 512);
+        // Subtle woven ribs
+        for (let y = 0; y < 512; y += 6) {
+          ctx.fillStyle = y % 12 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.08)';
+          ctx.fillRect(0, y, 512, 3);
+        }
+        // Subtle orange/gold side runner stripes
+        ctx.fillStyle = '#ea580c';
+        ctx.fillRect(14, 0, 8, 512);
+        ctx.fillRect(490, 0, 8, 512);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1, 12);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      // ---- 1. Hall Floor, Carpet Aisle, Perimeter Columns & Overhead Trusses ----
+      const floorMat = new THREE.MeshStandardMaterial({
+        map: makeFloorTexture(),
+        roughness: 0.34,
+        metalness: 0.28
+      });
+      wireframeMats.push(floorMat);
+      const hallFloor = new THREE.Mesh(new THREE.PlaneGeometry(44, 54), floorMat);
+      hallFloor.rotation.x = -Math.PI / 2;
+      hallFloor.position.set(0, 0, 2);
+      hallFloor.receiveShadow = true;
+      hallFloor.name = 'HallFloor';
+      venueRoot.add(hallFloor);
+      walkableMeshes.push(hallFloor);
+
+      // Subtle hall boundary wall backdrop (back behind camera & behind stage)
+      const hallWallMat = new THREE.MeshStandardMaterial({
+        color: 0x090f1e, roughness: 0.85, metalness: 0.1
+      });
+      wireframeMats.push(hallWallMat);
+      const farBackWall = new THREE.Mesh(new THREE.BoxGeometry(44, 10, 0.3), hallWallMat);
+      farBackWall.position.set(0, 5, -24.5);
+      venueRoot.add(farBackWall);
+
+      // VIP Navy Carpet Runner: 3.42m wide from z=+21.5 to z=-8.2 (length 29.7m, center z=+6.65)
+      const carpetLength = 29.7;
+      const carpetCenterZ = 6.65;
+      const carpetMat = new THREE.MeshStandardMaterial({
+        map: makeCarpetTexture(),
+        roughness: 0.88,
+        metalness: 0.04
+      });
+      wireframeMats.push(carpetMat);
+      const carpetMesh = new THREE.Mesh(new THREE.BoxGeometry(3.42, 0.018, carpetLength), carpetMat);
+      carpetMesh.position.set(0, 0.009, carpetCenterZ);
+      carpetMesh.receiveShadow = true;
+      carpetMesh.name = 'VipCarpetAisle';
+      venueRoot.add(carpetMesh);
+      walkableMeshes.push(carpetMesh);
+
+      const trimMat = new THREE.MeshStandardMaterial({
+        color: 0xcbd5e1, roughness: 0.28, metalness: 0.85
+      });
+      wireframeMats.push(trimMat);
+      [-1.73, 1.73].forEach((tx) => {
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.022, carpetLength), trimMat);
+        trim.position.set(tx, 0.011, carpetCenterZ);
+        trim.receiveShadow = true;
+        venueRoot.add(trim);
+      });
+
+      // Entrance Stanchions at x = ±1.98, z = +18.2 & +20.0
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.92 });
+      const ropeMat = new THREE.MeshStandardMaterial({ color: 0x0b1d45, roughness: 0.65, metalness: 0.1 });
+      wireframeMats.push(chromeMat, ropeMat);
+
+      function createStanchion(x, z) {
+        const g = new THREE.Group();
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.04, 24), chromeMat);
+        base.position.y = 0.02;
+        base.castShadow = true;
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.94, 16), chromeMat);
+        pole.position.y = 0.49;
+        pole.castShadow = true;
+        const finial = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 12), chromeMat);
+        finial.position.y = 0.98;
+        g.add(base, pole, finial);
+        g.position.set(x, 0, z);
+        venueRoot.add(g);
+      }
+
+      [-1.98, 1.98].forEach((sx) => {
+        createStanchion(sx, 18.2);
+        createStanchion(sx, 20.0);
+        // Draped rope connecting z=18.2 to z=20.0
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(sx, 0.88, 18.2),
+          new THREE.Vector3(sx, 0.74, 19.1),
+          new THREE.Vector3(sx, 0.88, 20.0)
+        ]);
+        const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.018, 8, false), ropeMat);
+        rope.castShadow = true;
+        venueRoot.add(rope);
+      });
+
+      // Architectural Perimeter Columns (x = ±13.5) & Overhead Aluminum Trusses (y = 6.8m)
+      const colMat = new THREE.MeshStandardMaterial({ color: 0x111a2e, roughness: 0.6, metalness: 0.35 });
+      const trussMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.8 });
+      const fixtureMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 });
+      const fixtureLensMat = new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe, emissive: 0x7dd3fc, emissiveIntensity: 1.4
+      });
+      wireframeMats.push(colMat, trussMat, fixtureMat, fixtureLensMat);
+      emissiveMats.push(fixtureLensMat);
+
+      const trussZs = [16.0, 7.5, -1.5, -11.8];
+      trussZs.forEach((tz) => {
+        [-13.5, 13.5].forEach((cx) => {
+          const col = new THREE.Mesh(new THREE.BoxGeometry(0.65, 7.4, 0.65), colMat);
+          col.position.set(cx, 3.7, tz);
+          col.castShadow = true;
+          col.receiveShadow = true;
+          venueRoot.add(col);
+        });
+        // Horizontal truss beam at y = 6.8
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(27.0, 0.34, 0.34), trussMat);
+        beam.position.set(0, 6.8, tz);
+        venueRoot.add(beam);
+
+        // Decorative overhead spotlights mounted on truss
+        [-7.5, -2.5, 2.5, 7.5].forEach((fx) => {
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.32, 12), fixtureMat);
+          body.position.set(fx, 6.5, tz);
+          body.rotation.x = 0.35;
+          const lens = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), fixtureLensMat);
+          lens.position.set(fx, 6.35, tz + 0.06);
+          lens.rotation.x = Math.PI / 2 + 0.35;
+          venueRoot.add(body, lens);
+        });
+      });
+
+      // Longitudinal truss side rails
+      [-12.2, 12.2].forEach((rx) => {
+        const sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 30.5), trussMat);
+        sideRail.position.set(rx, 6.8, 2.2);
+        venueRoot.add(sideRail);
+      });
+
+      // ---- 2. Live-Linked Entrance Gate ----
+      const gateObj = window.CleoModels.createGate(THREE, { lightBudget: 'venue' });
+      gateObj.root.position.set(0, 0, 16.0);
+      gateObj.root.name = 'CleoGate3D';
+      venueRoot.add(gateObj.root);
+      wireframeMats.push(...gateObj.wireframeMats);
+
+      // ---- 3. 4x Live-Linked Direction Signs ----
+      const signPlacements = [
+        { x: -3.6, z: 11.2, rotY: 0.42 },
+        { x: 3.6,  z: 10.2, rotY: 2.65 },
+        { x: -3.8, z: 5.8,  rotY: 0.35 },
+        { x: 3.8,  z: 5.0,  rotY: 2.72 }
+      ];
+      signPlacements.forEach((p, idx) => {
+        const signObj = window.CleoModels.createDirectionSign(THREE);
+        signObj.root.position.set(p.x, 0, p.z);
+        signObj.root.rotation.y = p.rotY;
+        signObj.root.name = 'CleoDirectionSign_' + (idx + 1);
+        venueRoot.add(signObj.root);
+        wireframeMats.push(...signObj.wireframeMats);
+      });
+
+      // ---- 4. Live-Linked Double-Face Backdrop + Floor Pad on Left ----
+      const backdropPadMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1630, roughness: 0.72, metalness: 0.12
+      });
+      const backdropTrimMat = new THREE.MeshStandardMaterial({
+        color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.45, roughness: 0.4
+      });
+      wireframeMats.push(backdropPadMat, backdropTrimMat);
+      emissiveMats.push(backdropTrimMat);
+
+      const backdropZone = new THREE.Group();
+      backdropZone.position.set(-7.6, 0, -0.4);
+      backdropZone.rotation.y = 0.48;
+      const bPad = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.03, 2.2), backdropPadMat);
+      bPad.position.y = 0.015;
+      bPad.receiveShadow = true;
+      const bEdge = new THREE.Mesh(new THREE.BoxGeometry(5.24, 0.015, 2.24), backdropTrimMat);
+      bEdge.position.y = 0.008;
+      backdropZone.add(bPad, bEdge);
+      venueRoot.add(backdropZone);
+
+      const backdropObj = window.CleoModels.createBackdrop(THREE);
+      backdropObj.root.position.set(-7.6, 0.03, -0.4);
+      backdropObj.root.rotation.y = 0.48;
+      backdropObj.root.name = 'CleoBackdrop3D';
+      venueRoot.add(backdropObj.root);
+      wireframeMats.push(...backdropObj.wireframeMats);
+
+      // ---- 5. Symmetrical Minimal Conference Seating (3 rows x 4 chairs per side) ----
+      const chairMat = new THREE.MeshStandardMaterial({ color: 0x0f2557, roughness: 0.58, metalness: 0.12 });
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.85 });
+      wireframeMats.push(chairMat, legMat);
+
+      const chairSeatGeo = new THREE.BoxGeometry(0.46, 0.06, 0.44);
+      const chairBackGeo = new THREE.BoxGeometry(0.44, 0.44, 0.05);
+      const chairLegGeo = new THREE.CylinderGeometry(0.016, 0.014, 0.42, 8);
+
+      function addConferenceChair(x, z) {
+        const ch = new THREE.Group();
+        const seat = new THREE.Mesh(chairSeatGeo, chairMat);
+        seat.position.y = 0.43;
+        seat.castShadow = true;
+        const back = new THREE.Mesh(chairBackGeo, chairMat);
+        back.position.set(0, 0.68, 0.2); // faces -Z toward the stage
+        back.rotation.x = 0.08;
+        back.castShadow = true;
+        ch.add(seat, back);
+        [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(chairLegGeo, legMat);
+          leg.position.set(lx, 0.21, lz);
+          ch.add(leg);
+        });
+        ch.position.set(x, 0, z);
+        venueRoot.add(ch);
+      }
+
+      const rowZs = [-2.2, -4.0, -5.8];
+      const leftXs = [-5.2, -4.3, -3.4, -2.5];
+      const rightXs = [2.5, 3.4, 4.3, 5.2];
+      rowZs.forEach((rz) => {
+        leftXs.forEach((cx) => addConferenceChair(cx, rz));
+        rightXs.forEach((cx) => addConferenceChair(cx, rz));
+      });
+
+      // ---- 6. Main Stage (16.0m x 6.2m x 0.72m at z = -12.4) + Steps + Back Wall + 3 Glowing Screens ----
+      const stageGroup = new THREE.Group();
+      stageGroup.name = 'MainStage';
+      venueRoot.add(stageGroup);
+
+      const stageDeckMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.42, metalness: 0.25 });
+      const stageSkirtMat = new THREE.MeshStandardMaterial({ color: 0x071330, roughness: 0.78, metalness: 0.08 });
+      const stageLedMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.9, roughness: 0.2
+      });
+      wireframeMats.push(stageDeckMat, stageSkirtMat, stageLedMat);
+      emissiveMats.push(stageLedMat);
+
+      const stagePlatform = new THREE.Mesh(new THREE.BoxGeometry(16.0, 0.72, 6.2), stageSkirtMat);
+      stagePlatform.position.set(0, 0.36, -12.4);
+      stagePlatform.castShadow = true;
+      stagePlatform.receiveShadow = true;
+      stageGroup.add(stagePlatform);
+
+      const stageTopSurface = new THREE.Mesh(new THREE.BoxGeometry(16.0, 0.03, 6.2), stageDeckMat);
+      stageTopSurface.position.set(0, 0.71, -12.4);
+      stageTopSurface.receiveShadow = true;
+      stageGroup.add(stageTopSurface);
+      walkableMeshes.push(stageTopSurface);
+
+      // Glowing blue front & side LED trim at stage lip
+      const frontLedStrip = new THREE.Mesh(new THREE.BoxGeometry(16.04, 0.045, 0.05), stageLedMat);
+      frontLedStrip.position.set(0, 0.69, -9.29);
+      stageGroup.add(frontLedStrip);
+
+      // 3-step central staircase (z = -9.3 .. -8.2)
+      for (let s = 0; s < 3; s++) {
+        const stepH = 0.24 * (3 - s);
+        const stepDepth = 0.37;
+        const stepZ = -9.3 + stepDepth * 0.5 + s * stepDepth;
+        const stepMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, stepH, stepDepth), stageSkirtMat);
+        stepMesh.position.set(0, stepH * 0.5, stepZ);
+        stepMesh.castShadow = true;
+        stepMesh.receiveShadow = true;
+        stageGroup.add(stepMesh);
+        const stepTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.02, stepDepth), stageDeckMat);
+        stepTop.position.set(0, stepH + 0.005, stepZ);
+        stepTop.receiveShadow = true;
+        stageGroup.add(stepTop);
+        const stepLed = new THREE.Mesh(new THREE.BoxGeometry(3.42, 0.02, 0.025), stageLedMat);
+        stepLed.position.set(0, stepH - 0.01, stepZ + stepDepth * 0.5);
+        stageGroup.add(stepLed);
+        walkableMeshes.push(stepTop);
+      }
+
+      // Stage Back Wall (z = -15.3) & Overhead Stage Truss (y = 6.2m)
+      const stageWallMat = new THREE.MeshStandardMaterial({ color: 0x060f26, roughness: 0.65, metalness: 0.18 });
+      const stageFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.8 });
+      wireframeMats.push(stageWallMat, stageFrameMat);
+
+      const stageBackWall = new THREE.Mesh(new THREE.BoxGeometry(16.0, 5.5, 0.28), stageWallMat);
+      stageBackWall.position.set(0, 3.45, -15.3);
+      stageBackWall.receiveShadow = true;
+      stageGroup.add(stageBackWall);
+
+      const stageOverheadTruss = new THREE.Mesh(new THREE.BoxGeometry(16.2, 0.35, 0.35), trussMat);
+      stageOverheadTruss.position.set(0, 6.2, -13.8);
+      stageGroup.add(stageOverheadTruss);
+
+      // Load embedded DataURLs from CleoModels.assets for LED stage screens
+      function loadAssetImage(url) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = url;
+        });
+      }
+
+      function createCenterScreenMesh() {
+        const c = document.createElement('canvas');
+        c.width = 1600; c.height = 800;
+        const ctx = c.getContext('2d');
+
+        function drawCenter(aoiImg, cleoImg, launchImg) {
+          const bg = ctx.createLinearGradient(0, 0, 1600, 800);
+          bg.addColorStop(0, '#040b1d');
+          bg.addColorStop(0.5, '#0b1e48');
+          bg.addColorStop(1, '#040b1d');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 1600, 800);
+
+          // Glowing ambient tech circles
+          const glow1 = ctx.createRadialGradient(800, 360, 40, 800, 360, 560);
+          glow1.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+          glow1.addColorStop(0.6, 'rgba(234, 88, 12, 0.08)');
+          glow1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = glow1;
+          ctx.fillRect(0, 0, 1600, 800);
+
+          // Subtle architectural grid lines
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+          ctx.lineWidth = 2;
+          for (let gx = 0; gx <= 1600; gx += 100) {
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 800); ctx.stroke();
+          }
+          for (let gy = 0; gy <= 800; gy += 100) {
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(1600, gy); ctx.stroke();
+          }
+
+          // Top/Bottom orange & cyan accent lines
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(90, 58, 1420, 4);
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(90, 738, 1420, 5);
+
+          if (aoiImg) {
+            const h = 112;
+            const w = h * (aoiImg.width / aoiImg.height);
+            ctx.drawImage(aoiImg, (1600 - w) / 2, 102, w, h);
+          }
+          if (cleoImg) {
+            const w = 520;
+            const h = w * (cleoImg.height / cleoImg.width);
+            ctx.drawImage(cleoImg, (1600 - w) / 2, 260, w, h);
+          }
+          if (launchImg) {
+            const w = 680;
+            const h = w * (launchImg.height / launchImg.width);
+            ctx.drawImage(launchImg, (1600 - w) / 2, 520, w, h);
+          } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 44px Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('the official launch of Cleo Pumping Systems', 800, 580);
+          }
+        }
+
+        drawCenter(null, null, null);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissiveMap: tex,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.92,
+          roughness: 0.25,
+          metalness: 0.1
+        });
+        wireframeMats.push(mat);
+
+        const screenGroup = new THREE.Group();
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(7.64, 3.94, 0.16), stageFrameMat);
+        const display = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 3.7), mat);
+        display.position.z = 0.085;
+        screenGroup.add(frame, display);
+        screenGroup.position.set(0, 3.15, -14.7);
+        stageGroup.add(screenGroup);
+
+        return { c, ctx, tex, drawCenter };
+      }
+
+      function createSideScreenMesh(xPos, rotY, sideLabel) {
+        const c = document.createElement('canvas');
+        c.width = 640; c.height = 768;
+        const ctx = c.getContext('2d');
+
+        function drawSide(aoiImg, cleoImg) {
+          const bg = ctx.createLinearGradient(0, 0, 0, 768);
+          bg.addColorStop(0, '#071430');
+          bg.addColorStop(0.55, '#0b1e48');
+          bg.addColorStop(1, '#040a1a');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 640, 768);
+
+          const glow = ctx.createRadialGradient(320, 360, 20, 320, 360, 340);
+          glow.addColorStop(0, 'rgba(249, 115, 22, 0.18)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, 640, 768);
+
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, 592, 720);
+
+          if (aoiImg) {
+            const h = 92;
+            const w = h * (aoiImg.width / aoiImg.height);
+            ctx.drawImage(aoiImg, (640 - w) / 2, 110, w, h);
+          }
+          if (cleoImg) {
+            const w = 380;
+            const h = w * (cleoImg.height / cleoImg.width);
+            ctx.drawImage(cleoImg, (640 - w) / 2, 285, w, h);
+          }
+
+          ctx.fillStyle = '#fb923c';
+          ctx.fillRect(140, 520, 360, 4);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '700 28px Segoe UI, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(sideLabel, 320, 580);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 20px Segoe UI, sans-serif';
+          ctx.fillText('AOI × CLEO LAUNCH', 320, 622);
+        }
+
+        drawSide(null, null);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissiveMap: tex,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.85,
+          roughness: 0.25,
+          metalness: 0.1
+        });
+        wireframeMats.push(mat);
+
+        const g = new THREE.Group();
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.68, 3.18, 0.16), stageFrameMat);
+        const display = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.0), mat);
+        display.position.z = 0.085;
+        g.add(frame, display);
+        g.position.set(xPos, 3.0, -14.25);
+        g.rotation.y = rotY;
+        stageGroup.add(g);
+
+        return { tex, drawSide };
+      }
+
+      const centerScreen = createCenterScreenMesh();
+      const leftScreen = createSideScreenMesh(-5.8, 0.18, 'INNOVATION IN PUMPING');
+      const rightScreen = createSideScreenMesh(5.8, -0.18, 'INDUSTRIAL EXCELLENCE');
+
+      const assets = window.CleoModels.assets || {};
+      Promise.all([
+        assets.aoiWhiteUrl ? loadAssetImage(assets.aoiWhiteUrl) : Promise.resolve(null),
+        assets.cleoWhiteUrl ? loadAssetImage(assets.cleoWhiteUrl) : Promise.resolve(null),
+        assets.launchTextUrl ? loadAssetImage(assets.launchTextUrl) : Promise.resolve(null)
+      ]).then(([aoiImg, cleoImg, launchImg]) => {
+        centerScreen.drawCenter(aoiImg, cleoImg, launchImg);
+        centerScreen.tex.needsUpdate = true;
+        leftScreen.drawSide(aoiImg, cleoImg);
+        leftScreen.tex.needsUpdate = true;
+        rightScreen.drawSide(aoiImg, cleoImg);
+        rightScreen.tex.needsUpdate = true;
+
+        const overlay = document.getElementById('loading-overlay');
+        if (overlay) overlay.classList.add('hidden');
+      });
+
+      // ---- 7. Live-Linked Stage-Left Podium & Stage-Right Painted Wood Cleo Mockup ----
+      const podiumObj = window.CleoModels.createPodium(THREE);
+      podiumObj.root.position.set(-4.8, 0.72, -10.3);
+      podiumObj.root.rotation.y = 0.14;
+      podiumObj.root.name = 'CleoPodium3D';
+      venueRoot.add(podiumObj.root);
+      wireframeMats.push(...podiumObj.wireframeMats);
+
+      const logoObj = window.CleoModels.createLogoSculpture(THREE, { lightBudget: 'venue' });
+      logoObj.root.position.set(4.5, 0.72, -10.8);
+      logoObj.root.rotation.y = -0.18;
+      logoObj.root.name = 'CleoLogoMockup3D';
+      venueRoot.add(logoObj.root);
+      wireframeMats.push(...logoObj.wireframeMats);
+
+      // ---- Floor Walk Target Ring Indicator ----
+      const ringGeo = new THREE.RingGeometry(0.22, 0.34, 32);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0
+      });
+      const walkRing = new THREE.Mesh(ringGeo, ringMat);
+      walkRing.rotation.x = -Math.PI / 2;
+      scene.add(walkRing);
+      let walkRingTimer = 0;
+
+      // ---- Guided Tour Stops (8 Stops) ----
+      const tourStops = [
+        {
+          id: 'overview',
+          label: 'Overview',
+          caption: 'Overview — Full Cleo Event Hall (Gate → 4 Signs → Backdrop → Stage)',
+          pos: [11.5, 8.8, 25.5],
+          target: [0, 1.8, 1.0]
+        },
+        {
+          id: 'gate',
+          label: '1. Gate',
+          caption: 'Stop 1 — Entrance Gate (Layered Acrylic & Side Illuminated Circles)',
+          pos: [0, 2.2, 22.8],
+          target: [0, 2.0, 16.0]
+        },
+        {
+          id: 'signs',
+          label: '2. Signs',
+          caption: 'Stop 2 — Direction Signs Avenue (4 Totems with 3D Orange Arrows)',
+          pos: [0, 1.75, 13.6],
+          target: [0, 1.4, 5.5]
+        },
+        {
+          id: 'backdrop-front',
+          label: '3. Backdrop Front',
+          caption: 'Stop 3 — Double-Face Backdrop (Main Launch Artwork Side)',
+          pos: [-4.6, 1.9, 3.6],
+          target: [-7.6, 1.9, -0.4]
+        },
+        {
+          id: 'backdrop-back',
+          label: '4. Backdrop Back',
+          caption: 'Stop 4 — Double-Face Backdrop (Step & Repeat Logos Side)',
+          pos: [-10.8, 1.9, -4.4],
+          target: [-7.6, 1.9, -0.4]
+        },
+        {
+          id: 'stage',
+          label: '5. Main Stage',
+          caption: 'Stop 5 — Main Event Stage & Triple LED Screens',
+          pos: [0, 2.6, -2.5],
+          target: [0, 2.5, -13.0]
+        },
+        {
+          id: 'podium',
+          label: '6. Podium',
+          caption: 'Stop 6 — Stage-Left MDF Speaker Podium with Gooseneck Mic',
+          pos: [-3.2, 1.95, -6.9],
+          target: [-4.8, 1.55, -10.3]
+        },
+        {
+          id: 'mockup',
+          label: '7. Cleo Mockup',
+          caption: 'Stop 7 — Stage-Right Painted Wood Cleo Sculpture Mockup',
+          pos: [3.2, 1.95, -6.8],
+          target: [4.5, 1.65, -10.8]
+        }
+      ];
+
+      let currentStopIdx = 0;
+      let autoTour = false;
+      let autoTourElapsed = 0;
+
+      // Smooth camera transition state
+      let camAnim = null;
+      function flyTo(posArr, targetArr, duration = 1.05) {
+        camAnim = {
+          startPos: camera.position.clone(),
+          endPos: new THREE.Vector3(posArr[0], posArr[1], posArr[2]),
+          startTarget: controls.target.clone(),
+          endTarget: new THREE.Vector3(targetArr[0], targetArr[1], targetArr[2]),
+          t: 0,
+          duration
+        };
+      }
+
+      const tourStopsEl = document.getElementById('tour-stops');
+      const tourCaptionEl = document.getElementById('tour-caption');
+      const stopButtons = [];
+
+      function selectStop(idx, animate = true) {
+        currentStopIdx = (idx + tourStops.length) % tourStops.length;
+        const stop = tourStops[currentStopIdx];
+        stopButtons.forEach((b, i) => b.classList.toggle('active', i === currentStopIdx));
+        tourCaptionEl.textContent = stop.caption;
+        if (animate) flyTo(stop.pos, stop.target, 1.1);
+      }
+
+      tourStops.forEach((stop, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = stop.label;
+        if (idx === 0) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          stopAutoTour();
+          selectStop(idx, true);
+        });
+        tourStopsEl.appendChild(btn);
+        stopButtons.push(btn);
+      });
+
+      function stopAutoTour() {
+        autoTour = false;
+        document.getElementById('btn-autotour').classList.remove('active');
+        document.getElementById('btn-autotour').textContent = '▶ Auto-Tour';
+      }
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        stopAutoTour();
+        selectStop(currentStopIdx - 1, true);
+      });
+      document.getElementById('btn-next').addEventListener('click', () => {
+        stopAutoTour();
+        selectStop(currentStopIdx + 1, true);
+      });
+      document.getElementById('btn-autotour').addEventListener('click', (e) => {
+        autoTour = !autoTour;
+        autoTourElapsed = 0;
+        e.target.classList.toggle('active', autoTour);
+        e.target.textContent = autoTour ? '⏸ Pause Tour' : '▶ Auto-Tour';
+        if (autoTour) selectStop((currentStopIdx + 1) % tourStops.length, true);
+      });
+
+      // ---- Click-to-Walk on Floor or Stage ----
+      const raycaster = new THREE.Raycaster();
+      const pointerDownPos = new THREE.Vector2();
+      let pointerDownTime = 0;
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        pointerDownPos.set(e.clientX, e.clientY);
+        pointerDownTime = performance.now();
+        // Cancel animated fly if user starts orbiting
+        if (camAnim) camAnim = null;
+      });
+
+      renderer.domElement.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - pointerDownPos.x;
+        const dy = e.clientY - pointerDownPos.y;
+        const dt = performance.now() - pointerDownTime;
+        if (Math.hypot(dx, dy) > 5 || dt > 320) return; // was a drag
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        const ndc = new THREE.Vector2(
+          ((e.clientX - rect.left) / rect.width) * 2 - 1,
+          -((e.clientY - rect.top) / rect.height) * 2 + 1
+        );
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects(walkableMeshes, false);
+        if (!hits.length) return;
+
+        stopAutoTour();
+        const pt = hits[0].point;
+        const eyeY = pt.y + 1.72;
+
+        // Keep horizontal look direction while stepping smoothly to clicked ground/stage spot
+        const lookDir = new THREE.Vector3().subVectors(controls.target, camera.position);
+        lookDir.y = 0;
+        if (lookDir.lengthSq() < 0.001) lookDir.set(0, 0, -1);
+        lookDir.normalize().multiplyScalar(5.5);
+
+        const nextPos = [
+          THREE.MathUtils.clamp(pt.x, -16, 16),
+          eyeY,
+          THREE.MathUtils.clamp(pt.z, -15, 26)
+        ];
+        const nextTarget = [
+          nextPos[0] + lookDir.x,
+          pt.y + 1.45,
+          nextPos[2] + lookDir.z
+        ];
+        flyTo(nextPos, nextTarget, 0.85);
+
+        walkRing.position.set(pt.x, pt.y + 0.03, pt.z);
+        walkRingTimer = 1.0;
+      });
+
+      // ---- WASD / Arrow Keys Free Walk & 1-8 Shortcuts ----
+      const keys = new Set();
+      window.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const k = e.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+          keys.add(k);
+          camAnim = null;
+          stopAutoTour();
+        }
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= tourStops.length) {
+          stopAutoTour();
+          selectStop(num - 1, true);
+        }
+      });
+      window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+
+      // ---- Lighting Mode Toggle (Event Night / Bright Expo) ----
+      let brightMode = false;
+      const btnLighting = document.getElementById('btn-lighting');
+      btnLighting.addEventListener('click', () => {
+        brightMode = !brightMode;
+        if (brightMode) {
+          scene.background.setHex(0x1b2436);
+          scene.fog.color.setHex(0x1b2436);
+          scene.fog.density = 0.008;
+          ambientLight.intensity = 1.15;
+          hemiLight.intensity = 1.1;
+          keyDir.intensity = 1.95;
+          gateSpot.intensity = 1.1;
+          stageSpot.intensity = 1.25;
+          backdropFill.intensity = 1.1;
+          renderer.toneMappingExposure = 1.18;
+          gateObj.setLedIntensity(1.3);
+          logoObj.setLedIntensity(1.0);
+          btnLighting.textContent = 'Mode: Bright Expo';
+          btnLighting.classList.remove('active');
+        } else {
+          scene.background.setHex(0x060a14);
+          scene.fog.color.setHex(0x060a14);
+          scene.fog.density = 0.0155;
+          ambientLight.intensity = 0.55;
+          hemiLight.intensity = 0.72;
+          keyDir.intensity = 1.45;
+          gateSpot.intensity = 1.7;
+          stageSpot.intensity = 1.85;
+          backdropFill.intensity = 0.65;
+          renderer.toneMappingExposure = 1.08;
+          gateObj.setLedIntensity(2.2);
+          logoObj.setLedIntensity(1.6);
+          btnLighting.textContent = 'Mode: Event Night';
+          btnLighting.classList.add('active');
+        }
+      });
+
+      // ---- Wireframe Toggle ----
+      let wireActive = false;
+      const btnWire = document.getElementById('btn-wireframe');
+      btnWire.addEventListener('click', () => {
+        wireActive = !wireActive;
+        wireframeMats.forEach((m) => { if (m && 'wireframe' in m) m.wireframe = wireActive; });
+        btnWire.classList.toggle('active', wireActive);
+      });
+
+      // ---- Export Combined Venue .GLB ----
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const exporter = new THREE.GLTFExporter();
+        exporter.parse(
+          venueRoot,
+          (result) => {
+            const blob = new Blob([result], { type: 'model/gltf-binary' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cleo-event-venue-3d.glb';
+            a.click();
+            URL.revokeObjectURL(url);
+          },
+          (err) => { console.error('GLB Export Error:', err); },
+          { binary: true }
+        );
+      });
+
+      // ---- Resize ----
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // ---- Animation Loop ----
+      const clock = new THREE.Clock();
+      const forwardVec = new THREE.Vector3();
+      const rightVec = new THREE.Vector3();
+      const moveDelta = new THREE.Vector3();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        // Smooth tour / click-walk animation
+        if (camAnim) {
+          camAnim.t += dt / camAnim.duration;
+          const u = Math.min(camAnim.t, 1);
+          const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+          camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+          controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+          if (u >= 1) camAnim = null;
+        }
+
+        // Auto-Tour timer
+        if (autoTour && !camAnim) {
+          autoTourElapsed += dt;
+          if (autoTourElapsed >= 4.2) {
+            autoTourElapsed = 0;
+            selectStop((currentStopIdx + 1) % tourStops.length, true);
+          }
+        }
+
+        // WASD / Arrow movement
+        if (keys.size > 0) {
+          camera.getWorldDirection(forwardVec);
+          forwardVec.y = 0;
+          if (forwardVec.lengthSq() > 0.0001) forwardVec.normalize();
+          rightVec.crossVectors(forwardVec, camera.up).normalize();
+
+          moveDelta.set(0, 0, 0);
+          if (keys.has('w') || keys.has('arrowup')) moveDelta.add(forwardVec);
+          if (keys.has('s') || keys.has('arrowdown')) moveDelta.sub(forwardVec);
+          if (keys.has('d') || keys.has('arrowright')) moveDelta.add(rightVec);
+          if (keys.has('a') || keys.has('arrowleft')) moveDelta.sub(rightVec);
+
+          if (moveDelta.lengthSq() > 0) {
+            moveDelta.normalize().multiplyScalar(5.8 * dt);
+            camera.position.add(moveDelta);
+            controls.target.add(moveDelta);
+            camera.position.x = THREE.MathUtils.clamp(camera.position.x, -18, 18);
+            camera.position.z = THREE.MathUtils.clamp(camera.position.z, -18, 28);
+          }
+        }
+
+        // Walk ring pulse
+        if (walkRingTimer > 0) {
+          walkRingTimer = Math.max(0, walkRingTimer - dt * 1.4);
+          const s = 1 + (1 - walkRingTimer) * 0.9;
+          walkRing.scale.set(s, s, 1);
+          ringMat.opacity = walkRingTimer * 0.85;
+        } else {
+          ringMat.opacity = 0;
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
